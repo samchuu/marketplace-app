@@ -26,3 +26,6 @@ uploads/
 
 # Optional: cloudinary temp files if any
 *.tmp
+
+# Notes
+notes.txt
