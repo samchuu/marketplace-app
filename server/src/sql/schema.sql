@@ -13,7 +13,7 @@ CREATE TABLE categories (
 
 CREATE TABLE products (
   id SERIAL PRIMARY KEY,
-  title TEXT UNIQUE,
+  title TEXT,
   description TEXT,
   price NUMERIC,
   category_id INT REFERENCES categories(id),
