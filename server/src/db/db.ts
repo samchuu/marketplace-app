@@ -1,17 +1,25 @@
-import pg from "pg"
+import { Pool } from "pg"
 import dotenv from "dotenv"
+import { createTestDb } from "../tests/utils/create-test-db.ts"
 
 dotenv.config()
-const { Pool } = pg
 
-export const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
-})
+export let pool: Pool
 
-pool.on("error", (err) => {
-  console.error("Unexpected error on idle client", err)
-  process.exit(-1)
-})
+if (process.env.NODE_ENV === "test") {
+  // Use in-memory test DB
+  const { pool: testPool } = createTestDb()
+  pool = testPool
+} else {
+  pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
+  })
 
-console.log("✅ Postgres pool initialized")
+  pool.on("error", (err) => {
+    console.error("Unexpected error on idle client", err)
+    process.exit(-1)
+  })
+}
+
+console.log(`✅ Postgres pool initialized (${process.env.NODE_ENV})`)

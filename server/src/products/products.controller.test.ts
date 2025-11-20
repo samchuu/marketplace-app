@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 import request from "supertest"
 import app from "../app.ts"
-import { pool } from "../setup.ts"
+import { pool } from "../tests/setup.ts"
 
 async function insertTestProduct() {
   const result = await pool.query(
