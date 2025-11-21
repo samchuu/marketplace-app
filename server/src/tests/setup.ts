@@ -5,7 +5,7 @@ import { createTestDb } from "./utils/create-test-db.ts"
 const { pool, backup } = createTestDb()
 
 // Mock prod db to in-memory db
-vi.mock("./db/db.ts", () => ({ pool }))
+vi.mock("../db/db.ts", () => ({ pool }))
 
 beforeEach(() => {
   backup.restore()
