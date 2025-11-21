@@ -2,20 +2,21 @@ CREATE TABLE users (
   id SERIAL PRIMARY KEY,
   name TEXT,
   email TEXT UNIQUE,
-  picture TEXT
+  picture TEXT,
   nickname TEXT,
 );
 
 CREATE TABLE categories (
   id SERIAL PRIMARY KEY,
-  name TEXT UNIQUE
+  name TEXT NOT NULL,
+  parent_id INT REFERENCES categories(id)
 );
 
 CREATE TABLE products (
   id SERIAL PRIMARY KEY,
-  title TEXT,
+  title TEXT NOT NULL,
   description TEXT,
-  price NUMERIC,
+  price NUMERIC NOT NULL,
   category_id INT REFERENCES categories(id),
   created_at TIMESTAMP DEFAULT now()
 );

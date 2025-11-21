@@ -44,3 +44,21 @@ export async function deleteProductById(id: string): Promise<ProductRow | null> 
 
   return result.rows[0] || null
 }
+
+export async function getProductsByCategory(categoryId: number): Promise<ProductRow[]> {
+  const result = await pool.query<ProductRow>(
+    `
+    WITH RECURSIVE category_tree AS (
+      SELECT id FROM categories WHERE id = $1
+      UNION ALL
+      SELECT c.id FROM categories c
+      JOIN category_tree ct ON c.parent_id = ct.id
+    )
+    SELECT p.* FROM products p
+    WHERE p.category_id IN (SELECT id FROM category_tree)
+  `,
+    [categoryId],
+  )
+
+  return result.rows
+}
