@@ -9,8 +9,8 @@ export const getCategories = asyncHandler(async (req, res) => {
 })
 
 export const getCategory = asyncHandler(async (req, res) => {
-  const id = parseInt(req.params.id, 10)
-  if (isNaN(id)) return res.status(400).json({ error: "Invalid category ID" })
+  const id = Number(req.params.id)
+  if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid category ID" })
 
   const category = await categoriesService.getCategoryById(id)
   if (!category) return res.status(404).json({ error: "Category not found" })
@@ -19,8 +19,8 @@ export const getCategory = asyncHandler(async (req, res) => {
 })
 
 export const getCategoryProducts = asyncHandler(async (req, res) => {
-  const id = parseInt(req.params.id, 10)
-  if (isNaN(id)) return res.status(400).json({ error: "Invalid category ID" })
+  const id = Number(req.params.id)
+  if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid category ID" })
 
   const products = await productsService.getProductsByCategory(id)
   res.json(products)

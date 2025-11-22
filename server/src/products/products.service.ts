@@ -7,7 +7,7 @@ export async function getAllProducts(): Promise<ProductRow[]> {
   return result.rows
 }
 
-export async function getProductById(id: string): Promise<ProductRow | null> {
+export async function getProductById(id: number): Promise<ProductRow | null> {
   const result = await pool.query<ProductRow>("SELECT * FROM products WHERE id = $1", [id])
 
   return result.rows[0] || null
@@ -25,7 +25,7 @@ export async function insertProduct(data: CreateProduct): Promise<ProductRow> {
   return result.rows[0]
 }
 
-export async function updateProductById(id: string, data: CreateProduct): Promise<ProductRow> {
+export async function updateProductById(id: number, data: CreateProduct): Promise<ProductRow> {
   const { title, description, price, categoryId } = data
 
   const result = await pool.query<ProductRow>(
@@ -39,7 +39,7 @@ export async function updateProductById(id: string, data: CreateProduct): Promis
   return result.rows[0] || null
 }
 
-export async function deleteProductById(id: string): Promise<ProductRow | null> {
+export async function deleteProductById(id: number): Promise<ProductRow | null> {
   const result = await pool.query("DELETE FROM products WHERE id=$1 RETURNING *", [id])
 
   return result.rows[0] || null

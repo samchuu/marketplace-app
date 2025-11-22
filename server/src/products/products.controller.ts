@@ -9,7 +9,10 @@ export const getProducts = asyncHandler(async (req, res) => {
 })
 
 export const getProduct = asyncHandler(async (req, res) => {
-  const product = await productsService.getProductById(req.params.id)
+  const id = Number(req.params.id)
+  if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid product ID" })
+
+  const product = await productsService.getProductById(id)
   if (!product) return res.status(404).json({ error: "Product not found" })
 
   res.json(product)
@@ -34,7 +37,9 @@ export const createProduct = asyncHandler(async (req, res) => {
 })
 
 export const updateProduct = asyncHandler(async (req, res) => {
-  const { id } = req.params
+  const id = Number(req.params.id)
+  if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid product ID" })
+
   const { title, description, price, categoryId } = req.body
 
   const parsed = createProductSchema.safeParse({
@@ -53,7 +58,8 @@ export const updateProduct = asyncHandler(async (req, res) => {
 })
 
 export const deleteProduct = asyncHandler(async (req, res) => {
-  const { id } = req.params
+  const id = Number(req.params.id)
+  if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid product ID" })
 
   const deletedProduct = await productsService.deleteProductById(id)
   if (!deletedProduct) return res.status(404).json({ error: "Product not found" })
