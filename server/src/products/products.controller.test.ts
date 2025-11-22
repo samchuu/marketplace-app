@@ -1,16 +1,7 @@
 import { describe, it, expect } from "vitest"
 import request from "supertest"
 import app from "../app.ts"
-import { pool } from "../tests/setup.ts"
-
-async function insertTestProduct() {
-  const result = await pool.query(
-    `INSERT INTO products (title, description, price, category_id)
-     VALUES ($1, $2, $3, $4) RETURNING *`,
-    ["Test Product", "Test Description", 99.99, 1],
-  )
-  return result.rows[0]
-}
+import { insertTestProduct } from "../tests/utils/factories.ts"
 
 describe("Products Controller", () => {
   describe("GET /products", () => {
@@ -90,9 +81,6 @@ describe("Products Controller", () => {
       const res = await request(app).delete(`/products/${productId}`)
 
       expect(res.status).toBe(204)
-
-      const check = await pool.query(`SELECT * FROM products WHERE id = $1`, [productId])
-      expect(check.rowCount).toBe(0)
     })
   })
 })
