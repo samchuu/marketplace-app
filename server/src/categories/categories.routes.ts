@@ -4,7 +4,7 @@ import { getCategories, getCategory, getCategoryProducts } from "./categories.co
 const router: Router = Router()
 
 router.get("/", getCategories)
-router.get("/:id", getCategory)
 router.get("/:id/products", getCategoryProducts)
+router.get("/:id", getCategory)
 
 export default router
