@@ -44,34 +44,34 @@ SELECT setval('categories_id_seq', 27);
 -- ------------------------------
 -- Seed Products
 -- ------------------------------
-INSERT INTO products (title, description, price, category_id, user_id) VALUES
+INSERT INTO products (title, description, price, category_id, created_by_auth0_id) VALUES
 -- Electronics (user 1)
-('MacBook Pro 2021', 'Apple laptop with M1 chip', 1200, 3, 1),
-('Dell XPS 13', 'Compact Windows laptop', 950, 3, 1),
-('iPhone 14', 'Latest Apple iPhone', 999, 6, 1),
-('Bose Headphones', 'Noise-cancelling headphones', 250, 7, 1),
+('MacBook Pro 2021', 'Apple laptop with M1 chip', 1200, 3, 'auth0|testuser1'),
+('Dell XPS 13', 'Compact Windows laptop', 950, 3, 'auth0|testuser1'),
+('iPhone 14', 'Latest Apple iPhone', 999, 6, 'auth0|testuser1'),
+('Bose Headphones', 'Noise-cancelling headphones', 250, 7, 'auth0|testuser1'),
 
 -- Fashion (user 2)
-('Men T-Shirt', 'Cotton t-shirt', 25, 9, 2),
-('Nike Air Max', 'Running shoes', 150, 10, 2),
-('Leather Belt', 'Genuine leather', 45, 11, 2),
+('Men T-Shirt', 'Cotton t-shirt', 25, 9, 'auth0|testuser2'),
+('Nike Air Max', 'Running shoes', 150, 10, 'auth0|testuser2'),
+('Leather Belt', 'Genuine leather', 45, 11, 'auth0|testuser2'),
 
 -- Sports & Leisure (user 1)
-('Road Bike', 'Lightweight bicycle', 600, 13, 1),
-('Yoga Mat', 'Eco-friendly yoga mat', 40, 14, 1),
-('Camping Tent', '2-person tent', 120, 15, 1),
+('Road Bike', 'Lightweight bicycle', 600, 13, 'auth0|testuser1'),
+('Yoga Mat', 'Eco-friendly yoga mat', 40, 14, 'auth0|testuser1'),
+('Camping Tent', '2-person tent', 120, 15, 'auth0|testuser1'),
 
 -- Home & Garden (user 2)
-('Sofa Set', '3-piece living room set', 800, 17, 2),
-('Wall Art', 'Decorative painting', 60, 18, 2),
-('Blender', 'High-speed blender', 70, 19, 2),
+('Sofa Set', '3-piece living room set', 800, 17, 'auth0|testuser2'),
+('Wall Art', 'Decorative painting', 60, 18, 'auth0|testuser2'),
+('Blender', 'High-speed blender', 70, 19, 'auth0|testuser2'),
 
 -- Toys & Kids (user 1)
-('Lego Set', 'Creative building blocks', 50, 21, 1),
-('Baby Stroller', 'Foldable stroller', 180, 22, 1),
-('Kids Jeans', 'Denim jeans for kids', 30, 23, 1),
+('Lego Set', 'Creative building blocks', 50, 21, 'auth0|testuser1'),
+('Baby Stroller', 'Foldable stroller', 180, 22, 'auth0|testuser1'),
+('Kids Jeans', 'Denim jeans for kids', 30, 23, 'auth0|testuser1'),
 
 -- Books & Media (user 2)
-('The Hobbit', 'Fantasy novel by J.R.R. Tolkien', 15, 25, 2),
-('Vinyl Album', 'Classic rock music album', 30, 26, 2),
-('Inception Blu-ray', 'Sci-fi movie', 20, 27, 2);
+('The Hobbit', 'Fantasy novel by J.R.R. Tolkien', 15, 25, 'auth0|testuser2'),
+('Vinyl Album', 'Classic rock music album', 30, 26, 'auth0|testuser2'),
+('Inception Blu-ray', 'Sci-fi movie', 20, 27, 'auth0|testuser2');

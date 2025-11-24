@@ -1,16 +1,5 @@
 import { pool } from "../db/db.ts"
-import type { CreateProduct, Product, ProductRow } from "./products.types.ts"
-
-function mapProduct(row: ProductRow): Product {
-  return {
-    id: row.id,
-    title: row.title,
-    description: row.description,
-    price: row.price,
-    categoryId: row.category_id,
-    createdAt: row.created_at,
-  }
-}
+import { mapProduct, type CreateProduct, type Product, type ProductRow } from "./products.types.ts"
 
 export async function getAllProducts(): Promise<Product[]> {
   const result = await pool.query<ProductRow>("SELECT * FROM products")
@@ -25,26 +14,26 @@ export async function getProductById(id: number): Promise<Product | null> {
 }
 
 export async function insertProduct(data: CreateProduct): Promise<Product> {
-  const { title, description, price, categoryId } = data
+  const { title, description, price, categoryId, createdByAuth0Id } = data
 
   const result = await pool.query<ProductRow>(
-    `INSERT INTO products (title, description, price, category_id)
-     VALUES ($1, $2, $3, $4) RETURNING *`,
-    [title, description, price, categoryId],
+    `INSERT INTO products (title, description, price, category_id, created_by_auth0_id)
+     VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+    [title, description, price, categoryId, createdByAuth0Id],
   )
 
   return mapProduct(result.rows[0])
 }
 
 export async function updateProductById(id: number, data: CreateProduct): Promise<Product | null> {
-  const { title, description, price, categoryId } = data
+  const { title, description, price, categoryId, createdByAuth0Id } = data
 
   const result = await pool.query<ProductRow>(
     `UPDATE products
-     SET title=$1, description=$2, price=$3, category_id=$4
-     WHERE id=$5
+     SET title=$1, description=$2, price=$3, category_id=$4, created_by_auth0_id=$5
+     WHERE id=$6
      RETURNING *`,
-    [title, description, price, categoryId, id],
+    [title, description, price, categoryId, createdByAuth0Id, id],
   )
 
   return result.rows[0] ? mapProduct(result.rows[0]) : null
@@ -71,5 +60,10 @@ export async function getProductsByCategory(categoryId: number): Promise<Product
     [categoryId],
   )
 
+  return result.rows.map(mapProduct)
+}
+
+export async function getProductsByUser(auth0Id: string): Promise<Product[]> {
+  const result = await pool.query<ProductRow>("SELECT * FROM products WHERE created_by_auth0_id=$1", [auth0Id])
   return result.rows.map(mapProduct)
 }
