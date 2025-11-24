@@ -19,7 +19,6 @@ export const getProduct = asyncHandler(async (req, res) => {
 })
 
 export const createProduct = asyncHandler(async (req, res) => {
-  //   const auth0Id = "auth0|testuser1"
   const auth0Id = req.auth?.payload.sub
   if (!auth0Id) return res.status(401).json({ error: "Unauthorized" })
 
@@ -42,7 +41,7 @@ export const createProduct = asyncHandler(async (req, res) => {
 })
 
 export const updateProduct = asyncHandler(async (req, res) => {
-  const auth0Id = "auth0|testuser1"
+  const auth0Id = req.auth?.payload.sub
   if (!auth0Id) return res.status(401).json({ error: "Unauthorized" })
 
   const id = Number(req.params.id)
