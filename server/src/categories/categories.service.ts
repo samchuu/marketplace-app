@@ -1,14 +1,22 @@
 import { pool } from "../db/db.ts"
-import type { Category } from "./categories.types.ts"
+import type { Category, CategoryDB } from "./categories.types.ts"
+
+function mapCategory(row: CategoryDB): Category {
+  return {
+    id: row.id,
+    name: row.name,
+    parentId: row.parent_id,
+  }
+}
 
 export async function getAllCategories(): Promise<Category[]> {
-  const result = await pool.query<Category>("SELECT * FROM categories")
+  const result = await pool.query<CategoryDB>("SELECT * FROM categories")
 
-  return result.rows
+  return result.rows.map(mapCategory)
 }
 
 export async function getCategoryById(id: number): Promise<Category | null> {
-  const result = await pool.query<Category>("SELECT * FROM categories WHERE id = $1", [id])
+  const result = await pool.query<CategoryDB>("SELECT * FROM categories WHERE id = $1", [id])
 
-  return result.rows[0] || null
+  return result.rows[0] ? mapCategory(result.rows[0]) : null
 }

@@ -22,10 +22,10 @@ const options = {
             title: { type: "string" },
             description: { type: "string" },
             price: { type: "number" },
-            category_id: { type: "integer" },
-            created_at: { type: "string", format: "date-time" },
+            categoryId: { type: "integer" },
+            createdAt: { type: "string", format: "date-time" },
           },
-          required: ["id", "title", "description", "price", "category_id", "created_at"],
+          required: ["id", "title", "description", "price", "categoryId", "createdAt"],
         },
         CreateProduct: {
           type: "object",
@@ -37,10 +37,19 @@ const options = {
           },
           required: ["title", "description", "price", "categoryId"],
         },
+        Category: {
+          type: "object",
+          properties: {
+            id: { type: "integer" },
+            name: { type: "string" },
+            parentId: { type: "integer", nullable: true },
+          },
+          required: ["id", "name"],
+        },
       },
     },
   },
-  apis: ["./src/products/products.routes.ts"],
+  apis: ["./src/products/products.routes.ts", "./src/categories/categories.routes.ts"],
 }
 
 const swaggerSpec = swaggerJsdoc(options)
