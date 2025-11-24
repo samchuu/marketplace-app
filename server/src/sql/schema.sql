@@ -1,10 +1,13 @@
 CREATE TABLE users (
   id SERIAL PRIMARY KEY,
-  name TEXT,
-  email TEXT UNIQUE,
-  picture TEXT,
-  nickname TEXT,
+  auth0_id TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  nickname TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  picture TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT NOW()
 );
+
 
 CREATE TABLE categories (
   id SERIAL PRIMARY KEY,
