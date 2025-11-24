@@ -8,12 +8,14 @@ import swaggerSpec from "./docs/swagger.ts"
 
 const app = express()
 
-app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec))
-
 app.use(express.json())
 app.use(cors())
 
 app.use("/products", productsRoutes)
 app.use("/categories", categoriesRoutes)
+
+if (process.env.NODE_ENV !== "production") {
+  app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec))
+}
 
 export default app
