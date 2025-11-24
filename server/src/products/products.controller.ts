@@ -19,6 +19,10 @@ export const getProduct = asyncHandler(async (req, res) => {
 })
 
 export const createProduct = asyncHandler(async (req, res) => {
+  //   const auth0Id = "auth0|testuser1"
+  const auth0Id = req.auth?.payload.sub
+  if (!auth0Id) return res.status(401).json({ error: "Unauthorized" })
+
   const { title, description, price, categoryId } = req.body
 
   // Validate full payload
@@ -27,6 +31,7 @@ export const createProduct = asyncHandler(async (req, res) => {
     description,
     price,
     categoryId,
+    createdByAuth0Id: auth0Id,
   })
 
   if (!parsed.success) return res.status(400).json({ error: parsed.error })
@@ -37,6 +42,9 @@ export const createProduct = asyncHandler(async (req, res) => {
 })
 
 export const updateProduct = asyncHandler(async (req, res) => {
+  const auth0Id = "auth0|testuser1"
+  if (!auth0Id) return res.status(401).json({ error: "Unauthorized" })
+
   const id = Number(req.params.id)
   if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid product ID" })
 
@@ -47,6 +55,7 @@ export const updateProduct = asyncHandler(async (req, res) => {
     description,
     price,
     categoryId,
+    createdByAuth0Id: auth0Id,
   })
 
   if (!parsed.success) return res.status(400).json({ error: parsed.error })
@@ -58,6 +67,9 @@ export const updateProduct = asyncHandler(async (req, res) => {
 })
 
 export const deleteProduct = asyncHandler(async (req, res) => {
+  const auth0Id = req.auth?.payload.sub
+  if (!auth0Id) return res.status(401).json({ error: "Unauthorized" })
+
   const id = Number(req.params.id)
   if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid product ID" })
 

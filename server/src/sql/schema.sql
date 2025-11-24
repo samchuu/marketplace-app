@@ -21,5 +21,6 @@ CREATE TABLE products (
   description TEXT,
   price NUMERIC NOT NULL,
   category_id INT REFERENCES categories(id),
+  created_by_auth0_id TEXT NOT NULL REFERENCES users(auth0_id),
   created_at TIMESTAMP DEFAULT now()
 );

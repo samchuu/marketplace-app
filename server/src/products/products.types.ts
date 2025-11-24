@@ -11,5 +11,18 @@ export type Product = {
   description: string
   price: number
   categoryId: number
+  createdByAuth0Id: string
   createdAt: string
+}
+
+export function mapProduct(row: ProductRow): Product {
+  return {
+    id: row.id,
+    title: row.title,
+    description: row.description,
+    price: row.price,
+    categoryId: row.category_id,
+    createdByAuth0Id: row.created_by_auth0_id,
+    createdAt: row.created_at,
+  }
 }
