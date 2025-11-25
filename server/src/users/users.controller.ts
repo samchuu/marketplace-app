@@ -5,10 +5,13 @@ import { asyncHandler } from "../utils/async-handler.ts"
 import { createUserSchema } from "./users.schema.ts"
 
 export const syncUser = asyncHandler(async (req: Request, res: Response) => {
+  const auth0Id = req.auth?.payload.sub
+  if (!auth0Id) return res.status(400).json({ error: "Missing Auth0 ID" })
+
   const parsed = createUserSchema.safeParse(req.body)
   if (!parsed.success) return res.status(400).json({ error: parsed.error })
 
-  const { auth0Id, name, nickname, email, picture } = parsed.data
+  const { name, nickname, email, picture } = parsed.data
 
   const existing = await usersService.findUserByAuth0Id(auth0Id)
   if (existing) {

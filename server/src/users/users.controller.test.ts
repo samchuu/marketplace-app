@@ -1,11 +1,12 @@
-import { describe, it, expect, vi } from "vitest"
+import { describe, it, expect, vi, beforeEach } from "vitest"
 import app from "../app.ts"
 import request from "supertest"
+import { pool } from "../tests/setup.ts"
 
 // Mock auth middleware
 vi.mock("../middleware/auth0.middleware.ts", () => ({
   validateAccessToken: (req: any, _res: any, next: any) => {
-    req.auth = { payload: { sub: "auth0|testuser2" } }
+    req.auth = { payload: { sub: "auth0|mockeduser" } }
     next()
   },
 }))
@@ -13,10 +14,17 @@ vi.mock("../middleware/auth0.middleware.ts", () => ({
 describe("Users controller", () => {
   describe("GET /users/me", () => {
     it("should return authenticated user profile", async () => {
+      await request(app).post("/users/sync").send({
+        name: "Mock User",
+        nickname: "mockuser",
+        email: "mockuser@example.com",
+        picture: "https://www.examplepic.png",
+      })
+
       const res = await request(app).get("/users/me")
 
       expect(res.status).toBe(200)
-      expect(res.body).toHaveProperty("nickname", "testuser2")
+      expect(res.body).toHaveProperty("nickname", "mockuser")
     })
   })
 
@@ -57,7 +65,6 @@ describe("Users controller", () => {
   describe("POST /users/sync", () => {
     it("should create a new user if it does not exist", async () => {
       const res = await request(app).post("/users/sync").send({
-        auth0Id: "auth0|testuser3",
         name: "New User",
         nickname: "newuser",
         email: "newtestuser@gmail.com",

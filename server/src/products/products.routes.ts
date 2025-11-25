@@ -53,6 +53,8 @@ router.get("/:id", getProduct)
  *     summary: Create a new product
  *     tags:
  *       - Products
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -75,6 +77,8 @@ router.post("/", validateAccessToken, createProduct)
  *     summary: Update an existing product
  *     tags:
  *       - Products
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -105,6 +109,8 @@ router.put("/:id", validateAccessToken, updateProduct)
  *     summary: Delete a product by ID
  *     tags:
  *       - Products
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id

@@ -48,10 +48,28 @@ const options = {
           },
           required: ["id", "name"],
         },
+        User: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            nickname: { type: "string" },
+            email: { type: "string" },
+            picture: { type: "string" },
+          },
+          required: ["name", "nickname", "email", "picture"],
+        },
+      },
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+          description: "JWT token issued by Auth0",
+        },
       },
     },
   },
-  apis: ["./src/products/products.routes.ts", "./src/categories/categories.routes.ts"],
+  apis: ["./src/products/products.routes.ts", "./src/categories/categories.routes.ts", "./src/users/users.routes.ts"],
 }
 
 const swaggerSpec = swaggerJsdoc(options)
