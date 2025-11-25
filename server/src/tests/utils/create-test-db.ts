@@ -32,7 +32,9 @@ export function createTestDb() {
     );
     
     INSERT INTO users (auth0_id, name, nickname, email, picture, created_at)
-    VALUES ('auth0|testuser1', 'Test User 1', 'testuser1', 'test1@example.com', 'https://i.pravatar.cc/150?img=1', NOW());
+    VALUES 
+    ('auth0|testuser1', 'Test User 1', 'testuser1', 'test1@example.com', 'https://i.pravatar.cc/150?img=1', NOW()),
+    ('auth0|testuser2', 'Test User 2', 'testuser2', 'test2@example.com', 'https://i.pravatar.cc/150?img=2', NOW());
 
     
     INSERT INTO categories (id, name, parent_id) VALUES
