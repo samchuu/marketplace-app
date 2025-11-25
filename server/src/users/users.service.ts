@@ -13,12 +13,12 @@ export async function findUserByNickname(nickname: string): Promise<User | null>
 }
 
 export async function createUser(data: Omit<User, "id" | "createdAt">): Promise<User> {
-  const { auth0_id, name, nickname, email, picture } = data
+  const { auth0Id, name, nickname, email, picture } = data
 
   const result = await pool.query<UserDB>(
     `INSERT INTO users (auth0_id, name, nickname, email, picture)
      VALUES ($1,$2,$3,$4,$5) RETURNING *`,
-    [auth0_id, name, nickname, email, picture],
+    [auth0Id, name, nickname, email, picture],
   )
 
   return mapUser(result.rows[0])

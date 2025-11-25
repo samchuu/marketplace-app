@@ -10,7 +10,7 @@ export interface UserDB {
 
 export interface User {
   id: number
-  auth0_id: string
+  auth0Id: string
   name: string
   nickname: string
   email: string
@@ -21,7 +21,7 @@ export interface User {
 export function mapUser(row: UserDB): User {
   return {
     id: row.id,
-    auth0_id: row.auth0_id,
+    auth0Id: row.auth0_id,
     name: row.name,
     nickname: row.nickname,
     email: row.email,

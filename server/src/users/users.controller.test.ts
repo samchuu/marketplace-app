@@ -57,7 +57,7 @@ describe("Users controller", () => {
   describe("POST /users/sync", () => {
     it("should create a new user if it does not exist", async () => {
       const res = await request(app).post("/users/sync").send({
-        auth0_id: "auth0|testuser3",
+        auth0Id: "auth0|testuser3",
         name: "New User",
         nickname: "newuser",
         email: "newtestuser@gmail.com",
