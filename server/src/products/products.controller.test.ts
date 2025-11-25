@@ -1,7 +1,15 @@
-import { describe, it, expect } from "vitest"
+import { describe, it, expect, vi } from "vitest"
 import request from "supertest"
 import app from "../app.ts"
 import { insertTestProduct } from "../tests/utils/factories.ts"
+
+// Mock auth middleware
+vi.mock("../middleware/auth0.middleware.ts", () => ({
+  validateAccessToken: (req: any, _res: any, next: any) => {
+    req.auth = { payload: { sub: "auth0|testuser1" } }
+    next()
+  },
+}))
 
 describe("Products Controller", () => {
   describe("GET /products", () => {
@@ -14,7 +22,7 @@ describe("Products Controller", () => {
       expect(res.body[0]).toHaveProperty("title")
       expect(res.body[0]).toHaveProperty("description")
       expect(res.body[0]).toHaveProperty("price")
-      expect(res.body[0]).toHaveProperty("category_id")
+      expect(res.body[0]).toHaveProperty("categoryId")
     })
   })
 
@@ -29,7 +37,7 @@ describe("Products Controller", () => {
       expect(res.body).toHaveProperty("title", "Test Product")
       expect(res.body).toHaveProperty("description", "Test Description")
       expect(res.body).toHaveProperty("price", 99.99)
-      expect(res.body).toHaveProperty("category_id", 1)
+      expect(res.body).toHaveProperty("categoryId", 1)
     })
 
     it("should return 404 for non-existent product", async () => {
@@ -52,7 +60,7 @@ describe("Products Controller", () => {
       expect(res.status).toBe(201)
       expect(res.body.title).toBe("New Product")
       expect(res.body.price).toBe(49.99)
-      expect(res.body.category_id).toBe(1)
+      expect(res.body.categoryId).toBe(1)
     })
   })
 

@@ -7,10 +7,12 @@ export function createTestDb() {
   db.public.none(`
     CREATE TABLE users (
       id SERIAL PRIMARY KEY,
-      name TEXT,
-      email TEXT UNIQUE,
-      picture TEXT,
-      nickname TEXT
+      auth0_id TEXT UNIQUE NOT NULL,
+      name TEXT NOT NULL,
+      nickname TEXT NOT NULL,
+      email TEXT UNIQUE NOT NULL,
+      picture TEXT NOT NULL,
+      created_at TIMESTAMP DEFAULT NOW()
     );
         
     CREATE TABLE categories (
@@ -25,11 +27,13 @@ export function createTestDb() {
       description TEXT,
       price NUMERIC NOT NULL,
       category_id INT REFERENCES categories(id),
+      created_by_auth0_id TEXT NOT NULL REFERENCES users(auth0_id),
       created_at TIMESTAMP DEFAULT now()
     );
     
-    INSERT INTO users (name, email, picture, nickname)
-    VALUES ('User One', 'user1@test.com', 'pic.png', 'user1');
+    INSERT INTO users (auth0_id, name, nickname, email, picture, created_at)
+    VALUES ('auth0|testuser1', 'Test User 1', 'testuser1', 'test1@example.com', 'https://i.pravatar.cc/150?img=1', NOW());
+
     
     INSERT INTO categories (id, name, parent_id) VALUES
         (1, 'Electronics', NULL),
@@ -44,11 +48,11 @@ export function createTestDb() {
             (10, 'Shoes', 8),
             (11, 'Accessories', 8);
 
-    INSERT INTO products (title, description, price, category_id) VALUES
-    ('MacBook Pro 2021', 'Apple laptop with M1 chip', 1200, 3),
-    ('Dell XPS 13', 'Compact Windows laptop', 950, 3),
-    ('iPhone 14', 'Latest Apple iPhone', 999, 6),
-    ('Bose Headphones', 'Noise-cancelling headphones', 250, 7);
+    INSERT INTO products (title, description, price, category_id, created_by_auth0_id) VALUES
+    ('MacBook Pro 2021', 'Apple laptop with M1 chip', 1200, 3, 'auth0|testuser1'),
+    ('Dell XPS 13', 'Compact Windows laptop', 950, 3, 'auth0|testuser1'),
+    ('iPhone 14', 'Latest Apple iPhone', 999, 6, 'auth0|testuser1'),
+    ('Bose Headphones', 'Noise-cancelling headphones', 250, 7, 'auth0|testuser1');
 `)
 
   const backup = db.backup()

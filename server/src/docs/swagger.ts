@@ -23,9 +23,10 @@ const options = {
             description: { type: "string" },
             price: { type: "number" },
             categoryId: { type: "integer" },
+            createdByAuth0Id: { type: "string" },
             createdAt: { type: "string", format: "date-time" },
           },
-          required: ["id", "title", "description", "price", "categoryId", "createdAt"],
+          required: ["id", "title", "description", "price", "categoryId", "createdByAuth0Id", "createdAt"],
         },
         CreateProduct: {
           type: "object",
@@ -33,9 +34,10 @@ const options = {
             title: { type: "string" },
             description: { type: "string" },
             price: { type: "number" },
+            createdByAuth0Id: { type: "string" },
             categoryId: { type: "integer" },
           },
-          required: ["title", "description", "price", "categoryId"],
+          required: ["title", "description", "price", "createdByAuth0Id", "categoryId"],
         },
         Category: {
           type: "object",

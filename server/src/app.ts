@@ -18,11 +18,11 @@ app.use("/products", productsRoutes)
 app.use("/categories", categoriesRoutes)
 app.use("/users", usersRoutes)
 
-app.use(errorHandler)
-app.use(notFoundHandler)
-
 if (process.env.NODE_ENV !== "production") {
   app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 }
+
+app.use(errorHandler)
+app.use(notFoundHandler)
 
 export default app
