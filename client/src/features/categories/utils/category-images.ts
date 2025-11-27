@@ -1,11 +1,3 @@
-export const slugify = (name: string) => {
-  return name
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-}
-
 export const categoryImages: Record<string, string> = {
   electronics: "/categories/electronics.jpg",
   fashion: "/categories/fashion.jpg",

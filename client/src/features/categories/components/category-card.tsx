@@ -1,13 +1,13 @@
-import { categoryImages, slugify } from "@/features/categories/utils/category-images"
+import { categoryImages } from "@/features/categories/utils/category-images"
 import { Link } from "react-router"
 
 interface CategoryCardProps {
   name: string
   id: number
+  slug: string
 }
 
-export default function CategoryCard({ name, id }: CategoryCardProps) {
-  const slug = slugify(name)
+export default function CategoryCard({ name, id, slug }: CategoryCardProps) {
   const imagePath = categoryImages[slug] ?? categoryImages.default
 
   return (

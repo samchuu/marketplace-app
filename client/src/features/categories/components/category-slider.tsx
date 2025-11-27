@@ -25,7 +25,7 @@ export default function CategorySlider() {
       >
         {topLevelCategories.map((cat) => (
           <SwiperSlide key={cat.id} className="overflow-hidden rounded-lg">
-            <CategoryCard name={cat.name} id={cat.id} />
+            <CategoryCard name={cat.name} id={cat.id} slug={cat.slug} />
           </SwiperSlide>
         ))}
       </Swiper>
