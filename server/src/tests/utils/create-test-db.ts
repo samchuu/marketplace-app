@@ -18,7 +18,8 @@ export function createTestDb() {
     CREATE TABLE categories (
       id SERIAL PRIMARY KEY,
       name TEXT NOT NULL,
-      parent_id INT REFERENCES categories(id)
+      parent_id INT REFERENCES categories(id),
+      slug TEXT NOT NULL
     );
     
     CREATE TABLE products (
@@ -37,18 +38,18 @@ export function createTestDb() {
     ('auth0|testuser2', 'Test User 2', 'testuser2', 'test2@example.com', 'https://i.pravatar.cc/150?img=2', NOW());
 
     
-    INSERT INTO categories (id, name, parent_id) VALUES
-        (1, 'Electronics', NULL),
-            (2, 'Computers', 1),
-            (3, 'Laptops', 2),
-            (4, 'Desktops', 2),
-            (5, 'Tablets', 2),
-            (6, 'Phones', 1),
-            (7, 'Audio', 1),
-        (8, 'Fashion', NULL),
-            (9, 'Clothing', 8),
-            (10, 'Shoes', 8),
-            (11, 'Accessories', 8);
+    INSERT INTO categories (id, name, parent_id, slug) VALUES
+    (1, 'Electronics', NULL, 'electronics'),
+    (2, 'Computers', 1, 'computers'),
+    (3, 'Laptops', 2, 'laptops'),
+    (4, 'Desktops', 2, 'desktops'),
+    (5, 'Tablets', 2, 'tablets'),
+    (6, 'Phones', 1, 'phones'),
+    (7, 'Audio', 1, 'audio'),
+    (8, 'Fashion', NULL, 'fashion'),
+    (9, 'Clothing', 8, 'clothing'),
+    (10, 'Shoes', 8, 'shoes'),
+    (11, 'Accessories', 8, 'accessories');
 
     INSERT INTO products (title, description, price, category_id, created_by_auth0_id) VALUES
     ('MacBook Pro 2021', 'Apple laptop with M1 chip', 1200, 3, 'auth0|testuser1'),

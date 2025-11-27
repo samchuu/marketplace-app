@@ -45,6 +45,7 @@ const options = {
             id: { type: "integer" },
             name: { type: "string" },
             parentId: { type: "integer", nullable: true },
+            slug: { type: "string" },
           },
           required: ["id", "name"],
         },

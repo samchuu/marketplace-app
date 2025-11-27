@@ -9,37 +9,38 @@ VALUES
 -- ------------------------------
 -- Seed Categories
 -- ------------------------------
-INSERT INTO categories (id, name, parent_id) VALUES
-  (1, 'Electronics', NULL),
-    (2, 'Computers', 1),
-      (3, 'Laptops', 2),
-      (4, 'Desktops', 2),
-      (5, 'Tablets', 2),
-    (6, 'Phones', 1),
-    (7, 'Audio', 1),
-  (8, 'Fashion', NULL),
-    (9, 'Clothing', 8),
-    (10, 'Shoes', 8),
-    (11, 'Accessories', 8),
-  (12, 'Sports & Leisure', NULL),
-    (13, 'Bicycles', 12),
-    (14, 'Fitness', 12),
-    (15, 'Camping', 12),
-  (16, 'Home & Garden', NULL),
-    (17, 'Furniture', 16),
-    (18, 'Decor', 16),
-    (19, 'Kitchen', 16),
-  (20, 'Toys & Kids', NULL),
-    (21, 'Toys', 20),
-    (22, 'Baby', 20),
-    (23, 'Kids Clothing', 20),
-  (24, 'Books & Media', NULL),
-    (25, 'Books', 24),
-    (26, 'Music', 24),
-    (27, 'Movies & Series', 24);
+INSERT INTO categories (id, name, parent_id, slug) VALUES
+  (1, 'Electronics', NULL, 'electronics'),
+    (2, 'Computers', 1, 'computers'),
+      (3, 'Laptops', 2, 'laptops'),
+      (4, 'Desktops', 2, 'desktops'),
+      (5, 'Tablets', 2, 'tablets'),
+    (6, 'Phones', 1, 'phones'),
+    (7, 'Audio', 1, 'audio'),
+  (8, 'Fashion', NULL, 'fashion'),
+    (9, 'Clothing', 8, 'clothing'),
+    (10, 'Shoes', 8, 'shoes'),
+    (11, 'Accessories', 8, 'accessories'),
+  (12, 'Sports & Leisure', NULL, 'sports-and-leisure'),
+    (13, 'Bicycles', 12, 'bicycles'),
+    (14, 'Fitness', 12, 'fitness'),
+    (15, 'Camping', 12, 'camping'),
+  (16, 'Home & Garden', NULL, 'home-and-garden'),
+    (17, 'Furniture', 16, 'furniture'),
+    (18, 'Decor', 16, 'decor'),
+    (19, 'Kitchen', 16, 'kitchen'),
+  (20, 'Toys & Kids', NULL, 'toys-and-kids'),
+    (21, 'Toys', 20, 'toys'),
+    (22, 'Baby', 20, 'baby'),
+    (23, 'Kids Clothing', 20, 'kids-clothing'),
+  (24, 'Books & Media', NULL, 'books-and-media'),
+    (25, 'Books', 24, 'books'),
+    (26, 'Music', 24, 'music'),
+    (27, 'Movies & Series', 24, 'movies-and-series');
 
 -- Reset sequence after explicit IDs
 SELECT setval('categories_id_seq', 27);
+
 
 -- ------------------------------
 -- Seed Products
