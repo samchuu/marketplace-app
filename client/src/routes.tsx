@@ -13,7 +13,7 @@ export const routes = [
     children: [
       { index: true, Component: HomePage },
       { path: "search", Component: SearchPage },
-      { path: "category/:categoryId", Component: CategoryPage },
+      { path: "category/:id/:slug", Component: CategoryPage },
       { path: "users/:nickname", Component: UserProfilePage },
       { path: "products/:productId", Component: ProductDetailPage },
       { path: "*", Component: NotFoundPage },
