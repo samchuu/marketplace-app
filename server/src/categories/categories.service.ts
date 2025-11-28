@@ -6,6 +6,7 @@ function mapCategory(row: CategoryDB): Category {
     id: row.id,
     name: row.name,
     parentId: row.parent_id,
+    slug: row.slug,
   }
 }
 

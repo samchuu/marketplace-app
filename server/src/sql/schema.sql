@@ -8,11 +8,11 @@ CREATE TABLE users (
   created_at TIMESTAMP DEFAULT NOW()
 );
 
-
 CREATE TABLE categories (
   id SERIAL PRIMARY KEY,
   name TEXT NOT NULL,
-  parent_id INT REFERENCES categories(id)
+  parent_id INT REFERENCES categories(id),
+  slug TEXT NOT NULL
 );
 
 CREATE TABLE products (
