@@ -4,8 +4,8 @@ import Logo from "./logo"
 export default function Navbar() {
   return (
     <header>
-      <nav className="pt-4">
-        <div className="flex justify-between">
+      <nav className="py-4">
+        <div className="flex justify-between items-center">
           <Logo />
           <AuthStatus />
         </div>
