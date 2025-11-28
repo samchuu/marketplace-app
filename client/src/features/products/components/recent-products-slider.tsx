@@ -1,11 +1,12 @@
 import { Swiper, SwiperSlide } from "swiper/react"
-import { useGetProducts } from "../api/get-products"
-import { Link } from "react-router"
+import { useGetRecentProducts } from "../api/get-recent-products"
+import { ProductCard } from "./product-card"
+import { RecentProductsSliderSkeleton } from "./recent-products-slider-skeleton"
 
 export function RecentProductsSlider() {
-  const { data: products, isLoading, isError } = useGetProducts()
+  const { data: products, isLoading, isError } = useGetRecentProducts()
 
-  if (isLoading) return <div>Loading products...</div>
+  if (isLoading) return <RecentProductsSliderSkeleton />
   if (isError) return <div className="text-red-600">Failed to load products. Please try again later.</div>
   if (!products) return <div className="text-center py-8">No products available</div>
 
@@ -22,15 +23,8 @@ export function RecentProductsSlider() {
         }}
       >
         {products.map((product) => (
-          <SwiperSlide key={product.id} className="overflow-hidden rounded-lg b-[#F2F3F7]">
-            <Link to={`products/${product.id}`} className="bg-gray-50">
-              <img src={"https://placehold.co/300x300"} alt="placeholder image" className="w-full rounded-lg" />
-              <div className="flex flex-col gap-1">
-                <p className="font-bold mt-2">€{product.price}</p>
-                <h3 className="text-sm font-medium">{product.title}</h3>
-                <p className="text-xs text-gray-600 truncate">{product.description}</p>
-              </div>
-            </Link>
+          <SwiperSlide key={product.id}>
+            <ProductCard product={product} />
           </SwiperSlide>
         ))}
       </Swiper>
