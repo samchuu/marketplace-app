@@ -15,7 +15,7 @@ export const routes = [
       { path: "search", Component: SearchPage },
       { path: "category/:id/:slug", Component: CategoryPage },
       { path: "users/:nickname", Component: UserProfilePage },
-      { path: "products/:productId", Component: ProductDetailPage },
+      { path: "products/:id", Component: ProductDetailPage },
       { path: "*", Component: NotFoundPage },
     ],
   },
