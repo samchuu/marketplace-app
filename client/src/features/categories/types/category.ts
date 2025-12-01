@@ -1,6 +1,6 @@
 export interface Category {
   id: number
   name: string
-  parentId: number
+  parentId: number | null
   slug: string
 }
