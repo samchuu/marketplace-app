@@ -23,5 +23,7 @@ export const getCategoryProducts = asyncHandler(async (req, res) => {
   if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid category ID" })
 
   const products = await productsService.getProductsByCategory(id)
+  if (!products || products.length === 0) return res.status(404).json({ error: "Category not found" })
+
   res.json(products)
 })
