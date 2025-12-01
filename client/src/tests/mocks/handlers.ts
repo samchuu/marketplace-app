@@ -7,6 +7,21 @@ export const handlers = [
       { id: 1, name: "Electronics", parentId: null, slug: "electronics" },
       { id: 2, name: "Computers", parentId: 1, slug: "computers" },
       { id: 3, name: "Laptops", parentId: 2, slug: "laptops" },
+      { id: 4, name: "Desktops", parentId: 2, slug: "desktops" },
+      { id: 5, name: "Tablets", parentId: 2, slug: "tablets" },
+      { id: 6, name: "Phones", parentId: 1, slug: "phones" },
+      { id: 7, name: "Audio", parentId: 1, slug: "audio" },
+      { id: 8, name: "Fashion", parentId: null, slug: "fashion" },
+      { id: 9, name: "Clothing", parentId: 8, slug: "clothing" },
+      { id: 10, name: "Shoes", parentId: 8, slug: "shoes" },
+    ])
+  }),
+
+  http.get(`${API_URL}/category/:id`, () => {
+    return HttpResponse.json([
+      { id: 1, name: "Electronics", parentId: null, slug: "electronics" },
+      { id: 2, name: "Computers", parentId: 1, slug: "computers" },
+      { id: 3, name: "Laptops", parentId: 2, slug: "laptops" },
     ])
   }),
 

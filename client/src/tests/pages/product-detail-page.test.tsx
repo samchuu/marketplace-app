@@ -1,4 +1,4 @@
-import { screen, waitForElementToBeRemoved } from "@testing-library/react"
+import { screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { renderWithProviders } from "../test-providers"
 import { http, HttpResponse } from "msw"
@@ -9,19 +9,17 @@ describe("Product detail page", () => {
   it("should render loading state", () => {
     renderWithProviders("/products/1")
 
-    expect(screen.getByText(/loading/i)).toBeInTheDocument()
+    expect(screen.getByText(/loading product/i)).toBeInTheDocument()
   })
 
   it("should render breadcrumb and category products", async () => {
     renderWithProviders("/products/1")
 
-    await waitForElementToBeRemoved(() => screen.getByText(/loading/i))
-
-    expect(screen.getByText(/home/i)).toBeInTheDocument()
-    expect(screen.getByText(/electronics/i)).toBeInTheDocument()
-    expect(screen.getByText(/computers/i)).toBeInTheDocument()
-    expect(screen.getByText(/laptops/i)).toBeInTheDocument()
-    expect(screen.getByRole("heading", { name: /macbook pro 2021/i })).toBeInTheDocument()
+    expect(await screen.findByText(/home/i)).toBeInTheDocument()
+    expect(await screen.findByText(/electronics/i)).toBeInTheDocument()
+    expect(await screen.findByText(/computers/i)).toBeInTheDocument()
+    expect(await screen.findByText(/laptops/i)).toBeInTheDocument()
+    expect(await screen.findByRole("heading", { name: /macbook pro 2021/i })).toBeInTheDocument()
   })
 
   it("should render error state for invalid product id", async () => {
