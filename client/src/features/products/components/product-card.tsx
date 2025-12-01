@@ -7,7 +7,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link to={`products/${product.id}`}>
+    <Link to={`/products/${product.id}`}>
       <img src={"https://placehold.co/300x300"} alt="placeholder image" className="w-full rounded-lg" />
       <div className="flex flex-col gap-1">
         <p className="font-bold mt-2">€{product.price}</p>
