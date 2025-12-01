@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton"
 
-export function SkeletonProductCard() {
+export function ProductCardSkeleton() {
   return (
     <div className="flex flex-col gap-3">
       <Skeleton className="h-48 rounded-xl" />

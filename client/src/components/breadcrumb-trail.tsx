@@ -1,17 +1,21 @@
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
-import type { Category } from "@/features/categories/types/category"
+import { useGetCategories } from "@/features/categories/api/get-categories"
 import { getCategoryPath } from "@/features/categories/utils/get-category-path"
 import React from "react"
 import { Link } from "react-router"
+import BreadcrumbTrailSkeleton from "./breadcrumb-trail-skeleton"
 
 interface BreadcrumbTrailProps {
-  categories: Category[]
   categoryId: number
   productTitle?: string
 }
 
-export default function BreadcrumbTrail({ categories, categoryId, productTitle }: BreadcrumbTrailProps) {
-  const path = getCategoryPath(categories, categoryId)
+export default function BreadcrumbTrail({ categoryId, productTitle }: BreadcrumbTrailProps) {
+  const { data: categories, isLoading, isError } = useGetCategories()
+  const path = categories ? getCategoryPath(categories, categoryId) : []
+
+  if (isLoading || !categories) return <BreadcrumbTrailSkeleton count={path.length} />
+  if (isError) return <div>Error loading categories</div>
 
   return (
     <Breadcrumb>

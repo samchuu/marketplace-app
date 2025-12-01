@@ -1,5 +1,5 @@
 import { Swiper, SwiperSlide } from "swiper/react"
-import { SkeletonProductCard } from "./product-card-skeleton"
+import { ProductCardSkeleton } from "./product-card-skeleton"
 
 export function RecentProductsSliderSkeleton() {
   return (
@@ -16,7 +16,7 @@ export function RecentProductsSliderSkeleton() {
       >
         {Array.from({ length: 5 }).map((_, i) => (
           <SwiperSlide key={i}>
-            <SkeletonProductCard />
+            <ProductCardSkeleton />
           </SwiperSlide>
         ))}
       </Swiper>

@@ -1,65 +1,32 @@
-import { describe, it, expect } from "vitest"
-import { render, screen } from "@testing-library/react"
-import BreadcrumbTrail from "@/components/breadcrumb-trail"
-import { MemoryRouter } from "react-router"
+import { screen } from "@testing-library/react"
+import { describe, expect, it } from "vitest"
+import { renderWithProviders } from "../test-providers"
 
 describe("BreadcrumbTrail", () => {
-  const categories = [
-    {
-      id: 1,
-      name: "Electronics",
-      parentId: null,
-      slug: "electronics",
-    },
-    {
-      id: 2,
-      name: "Computers",
-      parentId: 1,
-      slug: "computers",
-    },
-    {
-      id: 3,
-      name: "Laptops",
-      parentId: 2,
-      slug: "laptops",
-    },
-  ]
+  it("should render home and the correct breadcrumb path based on categoryId", async () => {
+    renderWithProviders("/category/3/laptops")
 
-  it("should render home and the correct breadcrumb path based on categoryId", () => {
-    render(
-      <MemoryRouter>
-        <BreadcrumbTrail categories={categories} categoryId={3} />
-      </MemoryRouter>
-    )
-
-    const home = screen.getByRole("link", { name: /home/i })
-    const electronics = screen.getByRole("link", { name: /electronics/i })
-    const computers = screen.getByRole("link", { name: /computers/i })
-    const lastCategory = screen.getByText(/laptops/i)
+    const home = await screen.findByRole("link", { name: /home/i })
+    const electronics = await screen.findByRole("link", { name: /electronics/i })
+    const computers = await screen.findByRole("link", { name: /computers/i })
+    const lastCategory = await screen.findByText(/laptops/i)
 
     expect(home).toBeInTheDocument()
-
     expect(electronics).toBeInTheDocument()
     expect(electronics).toHaveAttribute("href", "/category/1/electronics")
-
     expect(computers).toBeInTheDocument()
     expect(computers).toHaveAttribute("href", "/category/2/computers")
-
     expect(lastCategory).toBeInTheDocument()
     expect(lastCategory.tagName).toBe("SPAN")
   })
 
-  it("should show productTitle when provided", () => {
-    render(
-      <MemoryRouter>
-        <BreadcrumbTrail categories={categories} categoryId={3} productTitle="MacBook Pro 2021" />
-      </MemoryRouter>
-    )
+  it("should show productTitle when provided", async () => {
+    renderWithProviders("/products/1")
 
-    expect(screen.getByRole("link", { name: /home/i })).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: /electronics/i })).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: /computers/i })).toBeInTheDocument()
-    expect(screen.getByText(/laptops/i)).toBeInTheDocument()
-    expect(screen.getByText(/MacBook Pro 2021/i)).toBeInTheDocument()
+    expect(await screen.findByRole("link", { name: /home/i })).toBeInTheDocument()
+    expect(await screen.findByRole("link", { name: /electronics/i })).toBeInTheDocument()
+    expect(await screen.findByRole("link", { name: /computers/i })).toBeInTheDocument()
+    expect(await screen.findByRole("link", { name: /laptops/i })).toBeInTheDocument()
+    expect(await screen.findByText(/Apple laptop with M1 chip/i)).toBeInTheDocument()
   })
 })
