@@ -6,7 +6,7 @@ export default function UserProfileTabs() {
 
   return (
     <>
-      <button className={`cursor-pointer font-semibold border-b-2 border-gray-500`} onClick={() => setActiveTab("products")}>
+      <button className="cursor-pointer font-semibold border-b-2 border-gray-500 mt-8" onClick={() => setActiveTab("products")}>
         Products
       </button>
       {activeTab === "products" && <UserProfileProducts />}
