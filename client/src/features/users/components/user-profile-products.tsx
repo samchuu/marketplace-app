@@ -1,14 +1,13 @@
 import { ProductCard } from "@/features/products/components/product-card"
 import type { Product } from "@/features/products/types/product"
 import { useGetUserProducts } from "../api/get-user-products"
-import { useAuth0 } from "@auth0/auth0-react"
 import { ProductSkeleton } from "@/components/product-skeleton"
+import { useParams } from "react-router"
 
 export default function UserProfileProducts() {
-  const { user } = useAuth0()
-  const { data: userProducts, isLoading, isError } = useGetUserProducts(user?.nickname)
+  const { nickname } = useParams()
+  const { data: userProducts, isLoading, isError } = useGetUserProducts(nickname)
 
-  if (!user) return null
   if (isLoading) return <ProductSkeleton count={10} />
   if (isError) return <div className="py-8 text-red-600">Error loading products. Please try again.</div>
 
