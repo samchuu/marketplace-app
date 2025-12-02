@@ -1,7 +1,7 @@
-import type { Product } from "@/features/products/types/product"
-import { useGetCategoryProducts } from "../api/get-categories"
 import { ProductCard } from "@/features/products/components/product-card"
-import { CategoryProductsSkeleton } from "./category-products-skeleton"
+import type { Product } from "@/features/products/types/product"
+import { ProductSkeleton } from "../../../components/product-skeleton"
+import { useGetCategoryProducts } from "../api/get-categories"
 
 interface CategoryProductsProps {
   categoryId: number
@@ -10,7 +10,7 @@ interface CategoryProductsProps {
 export default function CategoryProducts({ categoryId }: CategoryProductsProps) {
   const { data: categoryProducts, isLoading, isError, error } = useGetCategoryProducts(categoryId!)
 
-  if (isLoading) return <CategoryProductsSkeleton />
+  if (isLoading) return <ProductSkeleton count={10} />
   if (isError) return <div className="text-center mt-10 text-red-500">Error {error.message}</div>
   if (!categoryProducts) return <div>Products not found</div>
 

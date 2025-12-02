@@ -1,12 +1,12 @@
+import { ProductSkeleton } from "@/components/product-skeleton"
 import { useGetProducts } from "../api/get-products"
 import type { Product } from "../types/product"
 import { ProductCard } from "./product-card"
-import { RecentProductsSliderSkeleton } from "./recent-products-slider-skeleton"
 
 export default function AllProductsGrid() {
   const { data: allProducts, isLoading, isError } = useGetProducts()
 
-  if (isLoading) return <RecentProductsSliderSkeleton />
+  if (isLoading) return <ProductSkeleton count={20} />
   if (isError) return <div className="text-red-600">Failed to load products. Please try again later.</div>
   if (!allProducts) return <div className="text-center py-8">No products available</div>
 

@@ -1,12 +1,12 @@
 import { Swiper, SwiperSlide } from "swiper/react"
 import { useGetRecentProducts } from "../api/get-recent-products"
 import { ProductCard } from "./product-card"
-import { RecentProductsSliderSkeleton } from "./recent-products-slider-skeleton"
+import { ProductSkeleton } from "@/components/product-skeleton"
 
 export function RecentProductsSlider() {
   const { data: products, isLoading, isError } = useGetRecentProducts()
 
-  if (isLoading) return <RecentProductsSliderSkeleton />
+  if (isLoading) return <ProductSkeleton count={5} />
   if (isError) return <div className="text-red-600">Failed to load products. Please try again later.</div>
   if (!products) return <div className="text-center py-8">No products available</div>
 

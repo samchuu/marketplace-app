@@ -1,5 +1,5 @@
+import { Skeleton } from "@/components/ui/skeleton"
 import { Swiper, SwiperSlide } from "swiper/react"
-import { SkeletonCard } from "./category-card-skeleton"
 
 export function CategorySliderSkeleton() {
   return (
@@ -16,7 +16,7 @@ export function CategorySliderSkeleton() {
       >
         {Array.from({ length: 4 }).map((_, i) => (
           <SwiperSlide key={i}>
-            <SkeletonCard />
+            <Skeleton className="h-48 sm:h-64 lg:h-80 w-full rounded-lg" />
           </SwiperSlide>
         ))}
       </Swiper>
