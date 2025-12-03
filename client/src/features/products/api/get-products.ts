@@ -2,10 +2,10 @@ import { useQuery } from "@tanstack/react-query"
 import { getProduct, getProducts } from "./products"
 import type { Product } from "../types/product"
 
-export function useGetProducts() {
+export function useGetProducts(q?: string) {
   return useQuery({
-    queryKey: ["products"],
-    queryFn: getProducts,
+    queryKey: ["products", q],
+    queryFn: () => getProducts(q),
   })
 }
 
