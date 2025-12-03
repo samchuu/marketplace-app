@@ -3,7 +3,8 @@ import { asyncHandler } from "../utils/async-handler.ts"
 import { createProductSchema } from "./products.schema.ts"
 
 export const getProducts = asyncHandler(async (req, res) => {
-  const data = await productsService.getAllProducts()
+  const q = req.query.q?.toString()
+  const data = await productsService.getAllProducts(q)
 
   res.json(data)
 })

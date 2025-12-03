@@ -11,6 +11,12 @@ const router: Router = Router()
  *     summary: Get all products
  *     tags:
  *       - Products
+ *     parameters:
+ *       - in: query
+ *         name: q
+ *         schema:
+ *           type: string
+ *         description: Search term to filter products by title or description
  *     responses:
  *       200:
  *         description: List of products
