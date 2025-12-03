@@ -1,7 +1,17 @@
 import { pool } from "../db/db.ts"
 import { mapProduct, type CreateProduct, type Product, type ProductRow } from "./products.types.ts"
 
-export async function getAllProducts(): Promise<Product[]> {
+export async function getAllProducts(query?: string): Promise<Product[]> {
+  if (query) {
+    const result = await pool.query<ProductRow>(
+      `SELECT * FROM products
+       WHERE title ILIKE $1 OR description ILIKE $1`,
+      [`%${query}%`],
+    )
+
+    return result.rows.map(mapProduct)
+  }
+
   const result = await pool.query<ProductRow>("SELECT * FROM products")
 
   return result.rows.map(mapProduct)
