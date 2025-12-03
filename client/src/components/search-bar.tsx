@@ -10,9 +10,9 @@ export default function SearchBar() {
     e.preventDefault()
     const trimmedTerm = searchTerm.trim()
 
-    if (trimmedTerm !== "") {
-      navigate(`/search?q=${encodeURIComponent(trimmedTerm)}`)
-    }
+    if (!trimmedTerm) return
+
+    navigate(`/search?q=${encodeURIComponent(trimmedTerm)}`)
     setSearchTerm("")
   }
 
