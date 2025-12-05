@@ -1,0 +1,72 @@
+import ProductForm from "@/components/product-form"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import type { ReactNode } from "react"
+import { describe, expect, vi, it } from "vitest"
+
+function renderForm(ui: ReactNode) {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+
+  return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>)
+}
+
+describe("ProductForm", () => {
+  it("should render the form fields", async () => {
+    renderForm(<ProductForm onSubmit={vi.fn()} />)
+
+    const titleInput = screen.getByPlaceholderText(/title/i)
+    const descriptionInput = screen.getByPlaceholderText(/description/i)
+    const priceInput = screen.getByPlaceholderText(/price/i)
+    const categoryDropdown = await screen.findByRole("button", { name: /select category/i })
+    const submitButton = screen.getByRole("button", { name: /Submit/i })
+
+    expect(titleInput).toBeInTheDocument()
+    expect(descriptionInput).toBeInTheDocument()
+    expect(priceInput).toBeInTheDocument()
+    expect(categoryDropdown).toBeInTheDocument()
+    expect(submitButton).toBeInTheDocument()
+  })
+
+  it("shows validation errors when submitting empty form", async () => {
+    const user = userEvent.setup()
+
+    renderForm(<ProductForm onSubmit={vi.fn()} />)
+
+    await user.click(screen.getByRole("button", { name: /submit/i }))
+
+    expect(await screen.findByText(/title must be at least 5 characters/i)).toBeInTheDocument()
+    expect(screen.getByText(/description must be at least 20 characters/i)).toBeInTheDocument()
+    expect(screen.getByText(/price is required/i)).toBeInTheDocument()
+    expect(screen.getByText(/please select a category/i)).toBeInTheDocument()
+  })
+
+  it("should call onSubmit when adding a new product", async () => {
+    const mockSubmit = vi.fn()
+    renderForm(<ProductForm onSubmit={mockSubmit} />)
+
+    const user = userEvent.setup()
+
+    await user.type(screen.getByPlaceholderText(/title/i), "Valid Product Title")
+    await user.type(screen.getByPlaceholderText(/description/i), "This is a valid description for testing.")
+    await user.type(screen.getByPlaceholderText(/price/i), "120")
+
+    const categoryDropdown = await screen.findByRole("button", { name: /select category/i })
+    categoryDropdown.focus()
+
+    await user.keyboard("[ArrowDown]")
+    await user.keyboard("[ArrowDown]")
+    await user.keyboard("[Enter]")
+    await user.keyboard("[Enter]")
+
+    await user.click(screen.getByRole("button", { name: /submit/i }))
+
+    const submittedData = mockSubmit.mock.calls[0][0]
+    expect(submittedData.title).toBe("Valid Product Title")
+    expect(submittedData.description).toBe("This is a valid description for testing.")
+    expect(submittedData.price).toBe(120)
+    expect(submittedData.categoryId).toBe(9)
+  })
+})
