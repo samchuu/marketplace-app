@@ -69,4 +69,35 @@ describe("ProductForm", () => {
     expect(submittedData.price).toBe(120)
     expect(submittedData.categoryId).toBe(9)
   })
+
+  it("should call onSubmit when editing an existing product", async () => {
+    const mockSubmit = vi.fn()
+    const user = userEvent.setup()
+
+    const existingProduct = {
+      id: 1,
+      title: "Existing Product",
+      description: "This is an existing product description.",
+      price: 99.99,
+      categoryId: 2,
+      createdAt: "2025-12-07T18:33:29.244Z",
+    }
+
+    renderForm(<ProductForm onSubmit={mockSubmit} product={existingProduct} />)
+
+    expect(screen.getByDisplayValue("Existing Product")).toBeInTheDocument()
+    expect(screen.getByDisplayValue("This is an existing product description.")).toBeInTheDocument()
+    expect(screen.getByDisplayValue("99.99")).toBeInTheDocument()
+    expect(await screen.findByRole("button", { name: /computers/i })).toBeInTheDocument()
+
+    const titleInput = screen.getByPlaceholderText(/title/i)
+    await user.clear(titleInput)
+    await user.type(titleInput, "Updated Product Title")
+
+    await user.click(screen.getByRole("button", { name: /submit/i }))
+
+    expect(mockSubmit).toHaveBeenCalledTimes(1)
+    const submittedData = mockSubmit.mock.calls[0][0]
+    expect(submittedData.title).toBe("Updated Product Title")
+  })
 })
