@@ -1,6 +1,7 @@
 import App from "./App"
 import { AuthenticationGuard } from "./features/auth/components/authentication-guard"
 import CategoryPage from "./pages/category-page"
+import EditProductPage from "./pages/edit-product-page"
 import HomePage from "./pages/home-page"
 import NewProductPage from "./pages/new-product-page"
 import NotFoundPage from "./pages/not-found-page"
@@ -19,6 +20,7 @@ export const routes = [
       { path: "users/:nickname", Component: UserProfilePage },
       { path: "products/:id", Component: ProductDetailPage },
       { path: "products/new", Component: () => <AuthenticationGuard component={NewProductPage} /> },
+      { path: "products/:id/edit", Component: () => <AuthenticationGuard component={EditProductPage} /> },
       { path: "*", Component: NotFoundPage },
     ],
   },

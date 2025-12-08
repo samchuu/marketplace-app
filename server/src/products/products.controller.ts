@@ -4,9 +4,11 @@ import { createProductSchema } from "./products.schema.ts"
 
 export const getProducts = asyncHandler(async (req, res) => {
   const q = req.query.q?.toString()
-  const data = await productsService.getAllProducts(q)
+  const product = await productsService.getAllProducts(q)
 
-  res.json(data)
+  const productsDto = product.map(({ createdByAuth0Id, ...p }) => p)
+
+  res.json(productsDto)
 })
 
 export const getProduct = asyncHandler(async (req, res) => {
@@ -16,7 +18,9 @@ export const getProduct = asyncHandler(async (req, res) => {
   const product = await productsService.getProductById(id)
   if (!product) return res.status(404).json({ error: "Product not found" })
 
-  res.json(product)
+  const { createdByAuth0Id, ...productDto } = product
+
+  res.json(productDto)
 })
 
 export const createProduct = asyncHandler(async (req, res) => {
@@ -37,8 +41,9 @@ export const createProduct = asyncHandler(async (req, res) => {
   if (!parsed.success) return res.status(400).json({ error: parsed.error })
 
   const product = await productsService.insertProduct({ ...parsed.data })
+  const { createdByAuth0Id, ...productDto } = product
 
-  res.status(201).json(product)
+  res.status(201).json(productDto)
 })
 
 export const updateProduct = asyncHandler(async (req, res) => {
@@ -63,7 +68,9 @@ export const updateProduct = asyncHandler(async (req, res) => {
   const updatedProduct = await productsService.updateProductById(id, { ...parsed.data })
   if (!updatedProduct) return res.status(404).json({ error: "Product not found" })
 
-  res.json(updatedProduct)
+  const { createdByAuth0Id, ...productDto } = updatedProduct
+
+  res.json(productDto)
 })
 
 export const deleteProduct = asyncHandler(async (req, res) => {

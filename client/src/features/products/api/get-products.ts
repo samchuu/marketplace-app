@@ -9,10 +9,10 @@ export function useGetProducts(q?: string) {
   })
 }
 
-export function useGetProduct(id: string) {
+export function useGetProduct(id?: number) {
   return useQuery<Product>({
     queryKey: ["product", id],
-    queryFn: () => getProduct(id),
+    queryFn: () => getProduct(id!),
     enabled: !!id,
   })
 }

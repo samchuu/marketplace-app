@@ -6,19 +6,21 @@ import { Button } from "./ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "./ui/field"
 import { Input } from "./ui/input"
 import { InputGroup, InputGroupTextarea, InputGroupAddon, InputGroupText } from "./ui/input-group"
+import type { Product } from "@/features/products/types/product"
 
 interface ProductFormProps {
+  product?: Product
   onSubmit: (product: ProductFormData) => void
 }
 
-export default function ProductForm({ onSubmit }: ProductFormProps) {
+export default function ProductForm({ onSubmit, product }: ProductFormProps) {
   const { handleSubmit, control } = useForm<ProductFormData>({
     resolver: zodResolver(productFormSchema),
     defaultValues: {
-      title: "",
-      description: "",
-      price: 0,
-      categoryId: 0,
+      title: product?.title || "",
+      description: product?.description || "",
+      price: Number(product?.price) || 0,
+      categoryId: product?.categoryId || 0,
     },
   })
 

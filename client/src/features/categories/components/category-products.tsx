@@ -15,7 +15,7 @@ export default function CategoryProducts({ categoryId }: CategoryProductsProps) 
   if (!categoryProducts) return <div>Products not found</div>
 
   return (
-    <article className="grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-8">
+    <article className="grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-8 pb-16">
       {categoryProducts.map((product: Product) => (
         <ProductCard product={product} key={product.id} />
       ))}
