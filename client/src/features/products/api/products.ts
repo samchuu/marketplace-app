@@ -19,3 +19,10 @@ export const editProduct = (id: number, formData: FormData, token: string): Prom
       headers: { Authorization: `Bearer ${token}` },
     })
     .then((res) => res.data)
+
+export const deleteProduct = (id: number, token: string): Promise<Product> =>
+  api
+    .delete<Product>(`/products/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    .then((res) => res.data)
