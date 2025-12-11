@@ -8,6 +8,7 @@ export const productRowSchema = z.object({
   category_id: z.number().int(),
   created_by_auth0_id: z.string(),
   created_at: z.string(),
+  image_keys: z.array(z.string()).default([]),
 })
 
 export const createProductSchema = z.object({
@@ -16,4 +17,5 @@ export const createProductSchema = z.object({
   price: z.coerce.number().positive(),
   categoryId: z.coerce.number().int(),
   createdByAuth0Id: z.string().min(1),
+  imageKeys: z.array(z.string()).default([]),
 })

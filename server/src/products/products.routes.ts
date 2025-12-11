@@ -1,6 +1,14 @@
 import { Router } from "express"
-import { createProduct, deleteProduct, getProduct, getProducts, updateProduct } from "./products.controller.ts"
 import { validateAccessToken } from "../middleware/auth0.middleware.ts"
+import {
+  createProduct,
+  deleteProduct,
+  deleteProductImage,
+  getProduct,
+  getProducts,
+  updateProduct,
+  uploadProduct,
+} from "./products.controller.ts"
 
 const router: Router = Router()
 
@@ -76,6 +84,7 @@ router.get("/:id", getProduct)
  *               $ref: '#/components/schemas/Product'
  */
 router.post("/", validateAccessToken, createProduct)
+router.post("/images", validateAccessToken, uploadProduct)
 /**
  * @openapi
  * /products/{id}:
@@ -130,5 +139,6 @@ router.put("/:id", validateAccessToken, updateProduct)
  *         description: Product not found
  */
 router.delete("/:id", validateAccessToken, deleteProduct)
+router.delete("/:id/images/:imageKey", validateAccessToken, deleteProductImage)
 
 export default router
