@@ -84,6 +84,51 @@ router.get("/:id", getProduct)
  *               $ref: '#/components/schemas/Product'
  */
 router.post("/", validateAccessToken, createProduct)
+/**
+ * @openapi
+ * /products/images:
+ *   post:
+ *     summary: Generate presigned upload URLs for product images
+ *     description: |
+ *       Returns a list of presigned URLs for uploading images to storage.
+ *       Requires a valid Auth0 JWT.
+ *     tags:
+ *       - Products
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               files:
+ *                 type: array
+ *                 items:
+ *                   type: string
+ *             required:
+ *               - files
+ *     responses:
+ *       200:
+ *         description: Presigned upload URLs generated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 urls:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       key:
+ *                         type: string
+ *                       url:
+ *                         type: string
+ *       401:
+ *         description: Unauthorized - missing or invalid token
+ */
 router.post("/images", validateAccessToken, uploadProduct)
 /**
  * @openapi
@@ -139,6 +184,44 @@ router.put("/:id", validateAccessToken, updateProduct)
  *         description: Product not found
  */
 router.delete("/:id", validateAccessToken, deleteProduct)
+/**
+ * @openapi
+ * /products/{id}/images/{imageKey}:
+ *   delete:
+ *     summary: Delete a single product image
+ *     description: |
+ *       Deletes a specific image associated with a product. This operation removes
+ *       the file from storage (S3) and updates the product record to remove
+ *       the image reference. Requires a valid Auth0 JWT and ownership of the product.
+ *     tags:
+ *       - Products
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: The ID of the product.
+ *       - in: path
+ *         name: imageKey
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The S3 key of the image to delete.
+ *     responses:
+ *       204:
+ *         description: Image deleted successfully.
+ *       400:
+ *         description: Invalid product ID.
+ *       401:
+ *         description: Unauthorized - missing or invalid token.
+ *       403:
+ *         description: Forbidden - user does not own this product.
+ *       404:
+ *         description: Product or image not found.
+ */
 router.delete("/:id/images/:imageKey", validateAccessToken, deleteProductImage)
 
 export default router
