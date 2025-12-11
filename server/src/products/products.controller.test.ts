@@ -50,17 +50,22 @@ describe("Products Controller", () => {
 
   describe("POST /products", () => {
     it("should create a new product", async () => {
-      const res = await request(app).post("/products").send({
-        title: "New Product",
-        description: "Product Description",
-        price: 49.99,
-        categoryId: 1,
-      })
+      const res = await request(app)
+        .post("/products")
+        .send({
+          title: "New Product",
+          description: "Product Description",
+          price: 49.99,
+          categoryId: 1,
+          createdByAuth0Id: "auth0|testuser1",
+          imageKeys: ["key1", "key2"],
+        })
 
       expect(res.status).toBe(201)
       expect(res.body.title).toBe("New Product")
       expect(res.body.price).toBe(49.99)
       expect(res.body.categoryId).toBe(1)
+      expect(res.body.imageKeys).toEqual(["key1", "key2"])
     })
   })
 
@@ -68,17 +73,23 @@ describe("Products Controller", () => {
     it("should update an existing product", async () => {
       const { id: productId } = await insertTestProduct()
 
-      const res = await request(app).put(`/products/${productId}`).send({
-        title: "Updated Product",
-        description: "Updated Product Description",
-        price: 59.99,
-        categoryId: 1,
-      })
+      const res = await request(app)
+        .put(`/products/${productId}`)
+        .send({
+          title: "Updated Product",
+          description: "Updated Product Description",
+          price: 59.99,
+          categoryId: 1,
+          imageKeys: ["key1", "key2"],
+          imageUrls: ["https://example.com/key1.jpg", "https://example.com/key2.jpg"],
+        })
 
       expect(res.status).toBe(200)
       expect(res.body.title).toBe("Updated Product")
       expect(res.body.description).toBe("Updated Product Description")
       expect(res.body.price).toBe(59.99)
+      expect(res.body.imageKeys).toEqual(["key1", "key2"])
+      expect(res.body.imageUrls).toHaveLength(2)
     })
   })
 
@@ -89,6 +100,40 @@ describe("Products Controller", () => {
       const res = await request(app).delete(`/products/${productId}`)
 
       expect(res.status).toBe(204)
+    })
+  })
+
+  describe("POST /products/images", () => {
+    it("should return presigned URLs for valid files", async () => {
+      const res = await request(app)
+        .post("/products/images")
+        .send({
+          files: [{ fileType: "image/jpeg" }, { fileType: "image/png" }],
+        })
+
+      expect(res.status).toBe(200)
+      expect(res.body).toHaveLength(2)
+      expect(res.body[0]).toHaveProperty("uploadUrl")
+      expect(res.body[0]).toHaveProperty("key")
+    })
+
+    it("should return 400 for empty files array", async () => {
+      const res = await request(app).post("/products/images").send({ files: [] })
+      expect(res.status).toBe(400)
+    })
+  })
+
+  describe("DELETE /products/:id/images/:imageKey", () => {
+    it("should delete an image key from a product", async () => {
+      const product = await insertTestProduct()
+
+      const res = await request(app).delete(`/products/${product.id}/images/key1`)
+      expect(res.status).toBe(204)
+    })
+
+    it("should return 404 if product does not exist", async () => {
+      const res = await request(app).delete("/products/999/images/key1")
+      expect(res.status).toBe(404)
     })
   })
 })
