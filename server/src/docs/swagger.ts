@@ -23,19 +23,31 @@ const options = {
             description: { type: "string" },
             price: { type: "number" },
             categoryId: { type: "integer" },
+            imageKeys: {
+              type: "array",
+              items: { type: "string" },
+            },
+            imageUrls: {
+              type: "array",
+              items: { type: "string" },
+            },
             createdAt: { type: "string", format: "date-time" },
           },
-          required: ["id", "title", "description", "price", "categoryId", "createdAt"],
+          required: ["id", "title", "description", "price", "categoryId", "createdAt", "imageKeys", "imageUrls"],
         },
         CreateProduct: {
           type: "object",
           properties: {
+            imageKeys: {
+              type: "array",
+              items: { type: "string" },
+            },
             title: { type: "string" },
             description: { type: "string" },
             price: { type: "number" },
             categoryId: { type: "integer" },
           },
-          required: ["title", "description", "price", "categoryId"],
+          required: ["imageKeys", "title", "description", "price", "categoryId"],
         },
         Category: {
           type: "object",
