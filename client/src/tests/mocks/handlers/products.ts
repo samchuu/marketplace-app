@@ -12,4 +12,16 @@ export const handlers = [
       createdByAuth0Id: "auth0|testuser1",
     })
   }),
+  http.post(`${API_URL}/products/images`, async () => {
+    // Return mocked pre-signed URLs + keys
+    return HttpResponse.json([
+      {
+        uploadUrl: "https://example-s3.com/mock-upload-url",
+        key: "mock-image-key.png",
+      },
+    ])
+  }),
+  http.put("https://example-s3.com/mock-upload-url", async () => {
+    return new HttpResponse(null, { status: 200 })
+  }),
 ]

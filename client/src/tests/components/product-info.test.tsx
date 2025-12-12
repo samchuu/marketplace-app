@@ -26,6 +26,7 @@ describe("ProductInfo", () => {
       price: 49,
       categoryId: 2,
       createdAt: "2025-12-09T08:33:29.244Z",
+      imageKeys: ["key1.png"],
     }
     const user = userEvent.setup()
 

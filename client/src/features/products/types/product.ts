@@ -5,4 +5,6 @@ export interface Product {
   price: number
   categoryId: number
   createdAt: string
+  imageKeys: string[]
+  imageUrls?: string[]
 }
