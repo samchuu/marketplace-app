@@ -16,17 +16,19 @@ export default function EditProductPage() {
   const editProductMutation = useEditProduct()
 
   const onSubmit = (formData: ProductFormData) => {
-    const fd = new FormData()
-    fd.append("title", formData.title)
-    fd.append("description", formData.description)
-    fd.append("price", String(formData.price))
-    fd.append("categoryId", String(formData.categoryId))
+    const payload = {
+      title: formData.title,
+      description: formData.description,
+      price: formData.price,
+      categoryId: formData.categoryId,
+      imageKeys: formData.imageKeys,
+    }
 
-    editProductMutation.mutate({ id: id, formData: fd }, { onSuccess: (data) => navigate(`/products/${data.id}`) })
+    editProductMutation.mutate({ id: id, formData: payload }, { onSuccess: (data) => navigate(`/products/${data.id}`) })
   }
 
   return (
-    <Card className="w-full sm:max-w-md mx-auto my-16">
+    <Card className="w-full sm:max-w-md lg:max-w-2xl mx-auto my-16">
       <CardHeader>
         <CardTitle>Product page</CardTitle>
         <CardDescription>Update product information below.</CardDescription>
