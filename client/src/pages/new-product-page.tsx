@@ -8,18 +8,20 @@ export default function NewProductPage() {
   const navigate = useNavigate()
   const addProductMutation = useAddProduct()
 
-  const onSubmit = (formData: ProductFormData) => {
-    const fd = new FormData()
-    fd.append("title", formData.title)
-    fd.append("description", formData.description)
-    fd.append("price", String(formData.price))
-    fd.append("categoryId", String(formData.categoryId))
+  const onSubmit = async (formData: ProductFormData) => {
+    const payload = {
+      title: formData.title,
+      description: formData.description,
+      price: formData.price,
+      categoryId: formData.categoryId,
+      imageKeys: formData.imageKeys,
+    }
 
-    addProductMutation.mutate(fd, { onSuccess: (data) => navigate(`/products/${data.id}`) })
+    addProductMutation.mutate(payload, { onSuccess: (data) => navigate(`/products/${data.id}`) })
   }
 
   return (
-    <Card className="w-full sm:max-w-md mx-auto my-16">
+    <Card className="w-full sm:max-w-md lg:max-w-2xl mx-auto my-16">
       <CardHeader>
         <CardTitle>Product page</CardTitle>
         <CardDescription>Enter product information to create a new listing.</CardDescription>

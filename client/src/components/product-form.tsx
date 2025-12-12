@@ -1,3 +1,4 @@
+import { ProductImageUploader } from "@/features/products/components/product-image-uploader"
 import { type ProductFormData, productFormSchema } from "@/features/products/schema/product-schema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -14,19 +15,27 @@ interface ProductFormProps {
 }
 
 export default function ProductForm({ onSubmit, product }: ProductFormProps) {
-  const { handleSubmit, control } = useForm<ProductFormData>({
+  const { handleSubmit, control, setValue, getValues } = useForm<ProductFormData>({
     resolver: zodResolver(productFormSchema),
     defaultValues: {
       title: product?.title || "",
       description: product?.description || "",
       price: Number(product?.price) || 0,
       categoryId: product?.categoryId || 0,
+      imageKeys: product?.imageKeys || [],
     },
   })
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <FieldGroup>
+        <Controller
+          name="imageKeys"
+          control={control}
+          render={({ fieldState }) => (
+            <ProductImageUploader fieldState={fieldState} product={product} setValue={setValue} getValues={getValues} />
+          )}
+        />
         <Controller
           name="title"
           control={control}
