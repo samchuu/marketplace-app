@@ -1,6 +1,7 @@
-import { Button } from "@/components/ui/button"
-import { Link } from "react-router"
 import type { Product } from "../types/product"
+import ProductSummary from "./product-summary"
+import ProductActions from "./product-actions"
+import ProductSeller from "./product-seller"
 
 interface ProductInfoProps {
   product: Product
@@ -9,16 +10,12 @@ interface ProductInfoProps {
 
 export default function ProductInfo({ product, onDelete }: ProductInfoProps) {
   return (
-    <>
-      <h1 className="text-2xl font-bold mt-8">{product.title}</h1>
-      <p className="mt-2 text-gray-600">{product.description}</p>
-      <p className="mt-4 font-semibold">€{product.price}</p>
-      <Button className="mt-4 block">
-        <Link to={`/products/${product.id}/edit`}>Edit Product</Link>
-      </Button>
-      <Button onClick={onDelete} className="mt-2 bg-red-500">
-        Delete Product
-      </Button>
-    </>
+    <div className="flex-1 flex flex-col gap-6">
+      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <ProductSummary product={product} />
+        <ProductActions product={product} onDelete={onDelete} />
+      </div>
+      <ProductSeller owner={product.owner} />
+    </div>
   )
 }

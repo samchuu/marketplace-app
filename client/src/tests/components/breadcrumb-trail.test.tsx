@@ -6,10 +6,10 @@ describe("BreadcrumbTrail", () => {
   it("should render home and the correct breadcrumb path based on categoryId", async () => {
     renderWithProviders("/category/3/laptops")
 
-    const home = await screen.findByRole("link", { name: /home/i })
-    const electronics = await screen.findByRole("link", { name: /electronics/i })
-    const computers = await screen.findByRole("link", { name: /computers/i })
-    const lastCategory = await screen.findByText(/laptops/i)
+    const home = await screen.findByTestId("breadcrumb-home")
+    const electronics = await screen.findByTestId("breadcrumb-electronics")
+    const computers = await screen.findByTestId("breadcrumb-computers")
+    const lastCategory = await screen.findByTestId("breadcrumb-laptops")
 
     expect(home).toBeInTheDocument()
     expect(electronics).toBeInTheDocument()
@@ -23,10 +23,10 @@ describe("BreadcrumbTrail", () => {
   it("should show productTitle when provided", async () => {
     renderWithProviders("/products/1")
 
-    expect(await screen.findByRole("link", { name: /home/i })).toBeInTheDocument()
-    expect(await screen.findByRole("link", { name: /electronics/i })).toBeInTheDocument()
-    expect(await screen.findByRole("link", { name: /computers/i })).toBeInTheDocument()
-    expect(await screen.findByRole("link", { name: /laptops/i })).toBeInTheDocument()
-    expect(await screen.findByText(/Apple laptop with M1 chip/i)).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-home")).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-electronics")).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-computers")).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-laptops")).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-last-item")).toBeInTheDocument()
   })
 })

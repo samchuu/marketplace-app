@@ -27,3 +27,7 @@ vi.mock("@auth0/auth0-react", async () => {
     })),
   }
 })
+
+vi.mock("date-fns", () => ({
+  formatDistanceToNow: () => "2 days ago",
+}))
