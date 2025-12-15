@@ -15,6 +15,16 @@ const options = {
     ],
     components: {
       schemas: {
+        ProductOwner: {
+          type: "object",
+          properties: {
+            nickname: { type: "string" },
+            name: { type: "string" },
+            picture: { type: "string" },
+            createdAt: { type: "string", format: "date-time" },
+          },
+          required: ["nickname", "name", "picture", "createdAt"],
+        },
         Product: {
           type: "object",
           properties: {
@@ -31,9 +41,30 @@ const options = {
               type: "array",
               items: { type: "string" },
             },
+            condition: {
+              type: "string",
+              example: "Like new",
+            },
+            brand: {
+              type: "string",
+              example: "Apple",
+            },
             createdAt: { type: "string", format: "date-time" },
+            owner: { $ref: "#/components/schemas/ProductOwner" },
           },
-          required: ["id", "title", "description", "price", "categoryId", "createdAt", "imageKeys", "imageUrls"],
+          required: [
+            "id",
+            "title",
+            "description",
+            "price",
+            "categoryId",
+            "createdAt",
+            "imageKeys",
+            "imageUrls",
+            "condition",
+            "brand",
+            "owner",
+          ],
         },
         CreateProduct: {
           type: "object",
@@ -46,8 +77,16 @@ const options = {
             description: { type: "string" },
             price: { type: "number" },
             categoryId: { type: "integer" },
+            condition: {
+              type: "string",
+              example: "Used",
+            },
+            brand: {
+              type: "string",
+              example: "Samsung",
+            },
           },
-          required: ["imageKeys", "title", "description", "price", "categoryId"],
+          required: ["title", "description", "price", "categoryId", "condition", "brand"],
         },
         Category: {
           type: "object",

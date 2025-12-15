@@ -7,7 +7,7 @@ import {
   getProduct,
   getProducts,
   updateProduct,
-  uploadProduct,
+  getProductUploadUrls,
 } from "./products.controller.ts"
 
 const router: Router = Router()
@@ -129,7 +129,7 @@ router.post("/", validateAccessToken, createProduct)
  *       401:
  *         description: Unauthorized - missing or invalid token
  */
-router.post("/images", validateAccessToken, uploadProduct)
+router.post("/images", validateAccessToken, getProductUploadUrls)
 /**
  * @openapi
  * /products/{id}:

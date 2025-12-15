@@ -6,48 +6,63 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner"
 import { s3Client } from "../aws/s3-client.ts"
 
 export async function getAllProducts(query?: string): Promise<Product[]> {
-  if (query) {
-    const result = await pool.query<ProductRow>(
-      `SELECT * FROM products
-       WHERE title ILIKE $1 OR description ILIKE $1`,
-      [`%${query}%`],
-    )
+  const sql = `
+    SELECT
+      p.*,
+      u.nickname AS owner_nickname,
+      u.name AS owner_name,
+      u.picture AS owner_picture,
+      u.created_at AS owner_created_at
+    FROM products p
+    JOIN users u ON u.auth0_id = p.created_by_auth0_id
+    ${query ? "WHERE p.title ILIKE $1 OR p.description ILIKE $1" : ""}
+  `
 
-    return result.rows.map(mapProduct)
-  }
-
-  const result = await pool.query<ProductRow>("SELECT * FROM products")
+  const result = query ? await pool.query<ProductRow>(sql, [`%${query}%`]) : await pool.query<ProductRow>(sql)
 
   return result.rows.map(mapProduct)
 }
 
 export async function getProductById(id: number): Promise<Product | null> {
-  const result = await pool.query<ProductRow>("SELECT * FROM products WHERE id = $1", [id])
+  const result = await pool.query<ProductRow>(
+    `
+    SELECT
+      p.*,
+      u.nickname AS owner_nickname,
+      u.name AS owner_name,
+      u.picture AS owner_picture,
+      u.created_at AS owner_created_at
+    FROM products p
+    JOIN users u ON u.auth0_id = p.created_by_auth0_id
+    WHERE p.id = $1
+    `,
+    [id],
+  )
 
   return result.rows[0] ? mapProduct(result.rows[0]) : null
 }
 
 export async function insertProduct(data: CreateProduct): Promise<Product> {
-  const { title, description, price, categoryId, createdByAuth0Id, imageKeys } = data
+  const { title, description, price, categoryId, createdByAuth0Id, imageKeys, condition, brand } = data
 
   const result = await pool.query<ProductRow>(
-    `INSERT INTO products (title, description, price, category_id, created_by_auth0_id, image_keys)
-     VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
-    [title, description, price, categoryId, createdByAuth0Id, JSON.stringify(imageKeys)],
+    `INSERT INTO products (title, description, price, category_id, created_by_auth0_id, image_keys, condition, brand)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`,
+    [title, description, price, categoryId, createdByAuth0Id, JSON.stringify(imageKeys), condition, brand],
   )
 
   return mapProduct(result.rows[0])
 }
 
 export async function updateProductById(id: number, data: CreateProduct): Promise<Product | null> {
-  const { title, description, price, categoryId, createdByAuth0Id, imageKeys } = data
+  const { title, description, price, categoryId, createdByAuth0Id, imageKeys, condition, brand } = data
 
   const result = await pool.query<ProductRow>(
     `UPDATE products
-     SET title=$1, description=$2, price=$3, category_id=$4, created_by_auth0_id=$5, image_keys=$6
-     WHERE id=$7
+     SET title=$1, description=$2, price=$3, category_id=$4, created_by_auth0_id=$5, image_keys=$6, condition=$7, brand=$8
+     WHERE id=$9
      RETURNING *`,
-    [title, description, price, categoryId, createdByAuth0Id, JSON.stringify(imageKeys), id],
+    [title, description, price, categoryId, createdByAuth0Id, JSON.stringify(imageKeys), condition, brand, id],
   )
 
   return result.rows[0] ? mapProduct(result.rows[0]) : null
@@ -78,7 +93,21 @@ export async function getProductsByCategory(categoryId: number): Promise<Product
 }
 
 export async function getProductsByUser(auth0Id: string): Promise<Product[]> {
-  const result = await pool.query<ProductRow>("SELECT * FROM products WHERE created_by_auth0_id=$1", [auth0Id])
+  const result = await pool.query<ProductRow>(
+    `
+    SELECT
+      p.*,
+      u.nickname AS owner_nickname,
+      u.name AS owner_name,
+      u.picture AS owner_picture,
+      u.created_at AS owner_created_at
+    FROM products p
+    JOIN users u ON u.auth0_id = p.created_by_auth0_id
+    WHERE p.created_by_auth0_id = $1
+    `,
+    [auth0Id],
+  )
+
   return result.rows.map(mapProduct)
 }
 
@@ -101,12 +130,8 @@ export async function deleteProductImageByKey(productId: number, imageKey: strin
 }
 
 export async function generateUploadUrls(files: { fileType: string }[]) {
-  const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"]
-
   return Promise.all(
     files.map(async (file) => {
-      if (!allowedTypes.includes(file.fileType)) throw new Error(`Unsupported file type: ${file.fileType}`)
-
       const ext = file.fileType.split("/")[1]
       const key = `${randomUUID()}.${ext}`
 

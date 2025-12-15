@@ -5,6 +5,13 @@ export type ProductRow = z.infer<typeof productRowSchema>
 
 export type CreateProduct = z.infer<typeof createProductSchema>
 
+export type ProductOwner = {
+  nickname: string
+  name: string
+  picture: string
+  createdAt: string
+}
+
 export type Product = {
   id: number
   title: string
@@ -15,6 +22,9 @@ export type Product = {
   createdAt: string
   imageKeys: string[]
   imageUrls: string[]
+  owner: ProductOwner
+  condition: string
+  brand: string
 }
 
 export function mapProduct(row: ProductRow): Product {
@@ -31,5 +41,13 @@ export function mapProduct(row: ProductRow): Product {
     createdAt: row.created_at,
     imageKeys,
     imageUrls,
+    owner: {
+      nickname: row.owner_nickname,
+      name: row.owner_name,
+      picture: row.owner_picture,
+      createdAt: row.owner_created_at,
+    },
+    condition: row.condition,
+    brand: row.brand,
   }
 }

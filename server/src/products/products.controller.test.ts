@@ -23,6 +23,9 @@ describe("Products Controller", () => {
       expect(res.body[0]).toHaveProperty("description")
       expect(res.body[0]).toHaveProperty("price")
       expect(res.body[0]).toHaveProperty("categoryId")
+      expect(res.body[0]).toHaveProperty("brand")
+      expect(res.body[0]).toHaveProperty("condition")
+      expect(res.body[0].owner).toHaveProperty("createdAt")
     })
   })
 
@@ -59,6 +62,8 @@ describe("Products Controller", () => {
           categoryId: 1,
           createdByAuth0Id: "auth0|testuser1",
           imageKeys: ["key1", "key2"],
+          brand: "Test Brand",
+          condition: "Like new",
         })
 
       expect(res.status).toBe(201)
@@ -66,6 +71,8 @@ describe("Products Controller", () => {
       expect(res.body.price).toBe(49.99)
       expect(res.body.categoryId).toBe(1)
       expect(res.body.imageKeys).toEqual(["key1", "key2"])
+      expect(res.body.brand).toBe("Test Brand")
+      expect(res.body.condition).toBe("Like new")
     })
   })
 
@@ -82,6 +89,8 @@ describe("Products Controller", () => {
           categoryId: 1,
           imageKeys: ["key1", "key2"],
           imageUrls: ["https://example.com/key1.jpg", "https://example.com/key2.jpg"],
+          brand: "Updated Test Brand",
+          condition: "Refurbished",
         })
 
       expect(res.status).toBe(200)
@@ -90,6 +99,8 @@ describe("Products Controller", () => {
       expect(res.body.price).toBe(59.99)
       expect(res.body.imageKeys).toEqual(["key1", "key2"])
       expect(res.body.imageUrls).toHaveLength(2)
+      expect(res.body.brand).toBe("Updated Test Brand")
+      expect(res.body.condition).toBe("Refurbished")
     })
   })
 
@@ -108,7 +119,10 @@ describe("Products Controller", () => {
       const res = await request(app)
         .post("/products/images")
         .send({
-          files: [{ fileType: "image/jpeg" }, { fileType: "image/png" }],
+          files: [
+            { fileType: "image/jpeg", size: 1024 * 1024 },
+            { fileType: "image/png", size: 1024 * 1024 },
+          ],
         })
 
       expect(res.status).toBe(200)
