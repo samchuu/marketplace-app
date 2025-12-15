@@ -25,11 +25,19 @@ export const handlers = [
     return HttpResponse.json([
       {
         id: 1,
+        brand: "Test Brand",
         title: "Test Product",
+        condition: "New",
         description: "A test product",
         price: 100,
         categoryId: 3,
         createdByAuth0Id: "auth0|testuser3",
+        owner: {
+          nickname: "testuser",
+          name: "Test User",
+          picture: "https://example.com/avatar.png",
+          createdAt: "2025-11-24 18:33:11.363821",
+        },
       },
     ])
   }),

@@ -21,32 +21,42 @@ export function ProductImageUploader({ product, fieldState, setValue, getValues 
   const [previewUrls, setPreviewUrls] = useState<string[]>(product?.imageUrls || [])
   const uploadFilesMutation = useUploadProduct()
   const deleteProductImageMutation = useDeleteProductImage()
-  const [showAlert, setShowAlert] = useState(false)
+  const [alertMessage, setAlertMessage] = useState<string | null>(null)
   const MAX_IMAGES = 5
+  const MAX_FILE_SIZE_MB = 5
   const placeholderCount = Math.max(0, MAX_IMAGES - previewUrls.length)
 
   const handleFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files?.length) return
     const files = Array.from(e.target.files)
 
-    const currentImageCount = previewUrls.length
-    const availableSlots = MAX_IMAGES - currentImageCount
-
-    if (files.length > availableSlots) {
-      setShowAlert(true)
+    // Check file size
+    const oversizedFiles = files.filter((file) => file.size > MAX_FILE_SIZE_MB * 1024 * 1024)
+    if (oversizedFiles.length > 0) {
+      setAlertMessage(`Each image must be smaller than ${MAX_FILE_SIZE_MB}MB.`)
       e.target.value = ""
       return
     }
 
+    const currentImageCount = previewUrls.length
+    const availableSlots = MAX_IMAGES - currentImageCount
+    if (files.length > availableSlots) {
+      setAlertMessage(`You can only upload up to ${MAX_IMAGES} images.`)
+      e.target.value = ""
+      return
+    }
+
+    // Clear alert if everything is okay
+    setAlertMessage(null)
+
     const urls = files.map((file) => URL.createObjectURL(file))
     setPreviewUrls((prev) => [...prev, ...urls])
-    setShowAlert(false)
 
-    // Upload to S3
     uploadFilesMutation.mutate(files, {
       onSuccess: (keys) => setValue("imageKeys", [...getValues("imageKeys"), ...keys]),
     })
   }
+
   const handleRemoveImage = async (index: number) => {
     const imageKey = getValues("imageKeys")[index]
 
@@ -78,11 +88,11 @@ export function ProductImageUploader({ product, fieldState, setValue, getValues 
 
   return (
     <>
-      {showAlert && (
+      {alertMessage && (
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>Too many images selected</AlertTitle>
-          <AlertDescription>You can only upload up to {MAX_IMAGES} images.</AlertDescription>
+          <AlertTitle>Upload Error</AlertTitle>
+          <AlertDescription>{alertMessage}</AlertDescription>
         </Alert>
       )}
       <Swiper

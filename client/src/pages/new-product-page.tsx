@@ -15,6 +15,8 @@ export default function NewProductPage() {
       price: formData.price,
       categoryId: formData.categoryId,
       imageKeys: formData.imageKeys,
+      condition: formData.condition,
+      brand: formData.brand,
     }
 
     addProductMutation.mutate(payload, { onSuccess: (data) => navigate(`/products/${data.id}`) })
