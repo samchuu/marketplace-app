@@ -1,6 +1,8 @@
 import BreadcrumbTrail from "@/components/breadcrumb-trail"
 import { useDeleteProduct } from "@/features/products/api/delete-product"
 import { useGetProduct } from "@/features/products/api/get-products"
+import ProductDescription from "@/features/products/components/product-description"
+import ProductGallery from "@/features/products/components/product-gallery"
 import ProductInfo from "@/features/products/components/product-info"
 import { useNavigate, useParams } from "react-router"
 
@@ -19,9 +21,13 @@ export default function ProductDetailPage() {
   const handleDelete = () => deleteProductMutation.mutate(product.id, { onSuccess: () => navigate("/") })
 
   return (
-    <div>
+    <>
       <BreadcrumbTrail categoryId={product.categoryId} productTitle={product.title} />
-      <ProductInfo product={product} onDelete={handleDelete} />
-    </div>
+      <div className="flex flex-col gap-8 lg:flex-row mt-8">
+        <ProductGallery product={product} />
+        <ProductInfo product={product} onDelete={handleDelete} />
+      </div>
+      <ProductDescription product={product} />
+    </>
   )
 }

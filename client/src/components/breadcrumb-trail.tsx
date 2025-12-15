@@ -22,7 +22,9 @@ export default function BreadcrumbTrail({ categoryId, productTitle }: Breadcrumb
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link to="/">Home</Link>
+            <Link to="/" data-testid="breadcrumb-home">
+              Home
+            </Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
         {path.map((cat, index) => {
@@ -33,10 +35,12 @@ export default function BreadcrumbTrail({ categoryId, productTitle }: Breadcrumb
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 {isLast ? (
-                  <span>{cat.name}</span>
+                  <span data-testid={`breadcrumb-${cat.slug}`}>{cat.name}</span>
                 ) : (
                   <BreadcrumbLink asChild>
-                    <Link to={`/category/${cat.id}/${cat.slug}`}>{cat.name}</Link>
+                    <Link data-testid={`breadcrumb-${cat.slug}`} to={`/category/${cat.id}/${cat.slug}`}>
+                      {cat.name}
+                    </Link>
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>
@@ -46,7 +50,7 @@ export default function BreadcrumbTrail({ categoryId, productTitle }: Breadcrumb
         {productTitle && (
           <>
             <BreadcrumbSeparator />
-            <BreadcrumbItem>{productTitle}</BreadcrumbItem>
+            <BreadcrumbItem data-testid={"breadcrumb-last-item"}>{productTitle}</BreadcrumbItem>
           </>
         )}
       </BreadcrumbList>

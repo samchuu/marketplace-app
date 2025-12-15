@@ -15,11 +15,11 @@ describe("Product detail page", () => {
   it("should render breadcrumb and category products", async () => {
     renderWithProviders("/products/1")
 
-    expect(await screen.findByText(/home/i)).toBeInTheDocument()
-    expect(await screen.findByText(/electronics/i)).toBeInTheDocument()
-    expect(await screen.findByText(/computers/i)).toBeInTheDocument()
-    expect(await screen.findByText(/laptops/i)).toBeInTheDocument()
-    expect(await screen.findByRole("heading", { name: /macbook pro 2021/i })).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-home")).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-electronics")).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-computers")).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-laptops")).toBeInTheDocument()
+    expect(await screen.findByTestId("breadcrumb-last-item")).toBeInTheDocument()
   })
 
   it("should render error state for invalid product id", async () => {
