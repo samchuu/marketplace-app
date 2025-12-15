@@ -1,3 +1,10 @@
+export type ProductOwner = {
+  nickname: string
+  name: string
+  picture: string
+  createdAt: string
+}
+
 export interface Product {
   id: number
   title: string
@@ -7,4 +14,8 @@ export interface Product {
   createdAt: string
   imageKeys: string[]
   imageUrls?: string[]
+  createdByAuth0Id?: string
+  owner: ProductOwner
+  condition: "Unopened" | "New" | "Like New" | "Used" | "Fair"
+  brand: string
 }

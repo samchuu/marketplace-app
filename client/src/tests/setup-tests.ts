@@ -18,6 +18,7 @@ vi.mock("@auth0/auth0-react", async () => {
         email: "test@example.com",
         nickname: "testuser",
         picture: "https://example.com/avatar.png",
+        sub: "auth0|testuser1",
       },
       isLoading: false,
       getAccessTokenSilently: vi.fn().mockResolvedValue("mock-token"),

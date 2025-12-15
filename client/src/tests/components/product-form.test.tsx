@@ -53,7 +53,15 @@ describe("ProductForm", () => {
 
     const uploadInput = screen.getByLabelText("image-0")
     await user.upload(uploadInput, file)
+    await user.type(screen.getByPlaceholderText(/brand/i), "Test Brand")
     await user.type(screen.getByPlaceholderText(/title/i), "Valid Product Title")
+
+    const conditionDropdown = await screen.findByRole("button", { name: /select condition/i })
+    conditionDropdown.focus()
+    await user.keyboard("[ArrowDown]")
+    await user.keyboard("[ArrowDown]")
+    await user.keyboard("[Enter]")
+
     await user.type(screen.getByPlaceholderText(/description/i), "This is a valid description for testing.")
     await user.type(screen.getByPlaceholderText(/price/i), "120")
 
@@ -69,7 +77,9 @@ describe("ProductForm", () => {
 
     const submittedData = mockSubmit.mock.calls[0][0]
 
+    expect(submittedData.brand).toBe("Test Brand")
     expect(submittedData.title).toBe("Valid Product Title")
+    expect(submittedData.condition).toBe("New")
     expect(submittedData.description).toBe("This is a valid description for testing.")
     expect(submittedData.price).toBe(120)
     expect(submittedData.categoryId).toBe(9)
@@ -82,13 +92,21 @@ describe("ProductForm", () => {
 
     const existingProduct = {
       id: 1,
+      imageKeys: ["key1.png"],
+      brand: "Existing Brand",
       title: "Existing Product",
+      condition: "Like New" as const,
       description: "This is an existing product description.",
       price: 99.99,
       categoryId: 2,
       createdAt: "2025-12-07T18:33:29.244Z",
-      imageKeys: ["key1.png"],
       imageUrls: ["example.com/key1.png"],
+      owner: {
+        nickname: "testuser",
+        name: "Test User",
+        picture: "https://example.com/avatar.png",
+        createdAt: "2025-12-07T18:33:29.244Z",
+      },
     }
 
     renderForm(<ProductForm onSubmit={mockSubmit} product={existingProduct} />)

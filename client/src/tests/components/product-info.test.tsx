@@ -21,12 +21,21 @@ describe("ProductInfo", () => {
     const onDelete = vi.fn()
     const product: Product = {
       id: 1,
+      brand: "Test Brand",
       title: "Test Product",
+      condition: "Like New",
       description: "Test description",
       price: 49,
       categoryId: 2,
       createdAt: "2025-12-09T08:33:29.244Z",
+      createdByAuth0Id: "auth0|testuser1",
       imageKeys: ["key1.png"],
+      owner: {
+        nickname: "testuser",
+        name: "Test User",
+        picture: "https://example.com/avatar.png",
+        createdAt: "2025-12-09T08:33:29.244Z",
+      },
     }
     const user = userEvent.setup()
 
@@ -36,9 +45,12 @@ describe("ProductInfo", () => {
       </MemoryRouter>
     )
 
-    const deleteBtn = await screen.findByRole("button", { name: /delete product/i })
+    const deleteBtn = await screen.findByRole("button", { name: /delete/i })
     await user.click(deleteBtn)
 
-    expect(onDelete).toBeCalledTimes(1)
+    const confirmBtn = await screen.findByRole("button", { name: /continue/i })
+    await user.click(confirmBtn)
+
+    expect(onDelete).toHaveBeenCalledTimes(1)
   })
 })

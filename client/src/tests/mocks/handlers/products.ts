@@ -5,11 +5,19 @@ export const handlers = [
   http.get(`${API_URL}/products/1`, () => {
     return HttpResponse.json({
       id: 1,
+      brand: "Apple",
       title: "MacBook Pro 2021",
+      condition: "New",
       description: "Apple laptop with M1 chip",
       price: "1200",
       categoryId: 3,
       createdByAuth0Id: "auth0|testuser1",
+      owner: {
+        nickname: "testuser",
+        name: "Test User",
+        picture: "https://example.com/avatar.png",
+        createdAt: "2025-11-24 18:33:11.363821",
+      },
     })
   }),
   http.post(`${API_URL}/products/images`, async () => {

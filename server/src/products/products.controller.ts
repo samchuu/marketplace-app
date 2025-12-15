@@ -8,9 +8,7 @@ export const getProducts = asyncHandler(async (req, res) => {
   const q = req.query.q?.toString()
   const product = await productsService.getAllProducts(q)
 
-  const productsDto = product.map(({ createdByAuth0Id, ...p }) => p)
-
-  res.json(productsDto)
+  res.json(product)
 })
 
 export const getProduct = asyncHandler(async (req, res) => {
@@ -20,16 +18,14 @@ export const getProduct = asyncHandler(async (req, res) => {
   const product = await productsService.getProductById(id)
   if (!product) return res.status(404).json({ error: "Product not found" })
 
-  const { createdByAuth0Id, ...productDto } = product
-
-  res.json(productDto)
+  res.json(product)
 })
 
 export const createProduct = asyncHandler(async (req, res) => {
   const auth0Id = req.auth?.payload.sub
   if (!auth0Id) return res.status(401).json({ error: "Unauthorized" })
 
-  const { title, description, price, categoryId, imageKeys } = req.body
+  const { title, description, price, categoryId, imageKeys, condition, brand } = req.body
 
   // Validate full payload
   const parsed = createProductSchema.safeParse({
@@ -39,15 +35,15 @@ export const createProduct = asyncHandler(async (req, res) => {
     categoryId,
     createdByAuth0Id: auth0Id,
     imageKeys,
+    condition,
+    brand,
   })
 
   if (!parsed.success) return res.status(400).json({ error: parsed.error })
 
   const product = await productsService.insertProduct({ ...parsed.data })
 
-  const { createdByAuth0Id, ...productDto } = product
-
-  res.status(201).json(productDto)
+  res.status(201).json(product)
 })
 
 export const updateProduct = asyncHandler(async (req, res) => {
@@ -57,7 +53,7 @@ export const updateProduct = asyncHandler(async (req, res) => {
   const id = Number(req.params.id)
   if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid product ID" })
 
-  const { title, description, price, categoryId, imageKeys, imageUrls } = req.body
+  const { title, description, price, categoryId, imageKeys, condition, brand } = req.body
 
   const parsed = createProductSchema.safeParse({
     title,
@@ -66,7 +62,8 @@ export const updateProduct = asyncHandler(async (req, res) => {
     categoryId,
     createdByAuth0Id: auth0Id,
     imageKeys,
-    imageUrls,
+    condition,
+    brand,
   })
 
   if (!parsed.success) return res.status(400).json({ error: parsed.error })
@@ -74,9 +71,7 @@ export const updateProduct = asyncHandler(async (req, res) => {
   const updatedProduct = await productsService.updateProductById(id, { ...parsed.data })
   if (!updatedProduct) return res.status(404).json({ error: "Product not found" })
 
-  const { createdByAuth0Id, ...productDto } = updatedProduct
-
-  res.json(productDto)
+  res.json(updatedProduct)
 })
 
 export const deleteProduct = asyncHandler(async (req, res) => {
@@ -108,12 +103,23 @@ export const deleteProduct = asyncHandler(async (req, res) => {
   res.sendStatus(204)
 })
 
-export const uploadProduct = asyncHandler(async (req, res) => {
+export const getProductUploadUrls = asyncHandler(async (req, res) => {
   const auth0Id = req.auth?.payload.sub
   if (!auth0Id) return res.status(401).json({ error: "Unauthorized" })
 
+  const MAX_FILE_SIZE = 5 * 1024 * 1024
+  const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"]
+
   const { files } = req.body
   if (!files || !Array.isArray(files) || files.length === 0) return res.status(400).json({ error: "No files provided" })
+
+  for (const file of files) {
+    if (!file.fileType || !ALLOWED_TYPES.includes(file.fileType)) {
+      return res.status(400).json({ error: `Unsupported file type: ${file.fileType}` })
+    }
+
+    if (!file.size || file.size > MAX_FILE_SIZE) return res.status(400).json({ error: `File too large: ${file.size}` })
+  }
 
   const result = await productsService.generateUploadUrls(files)
   res.status(200).json(result)

@@ -2,7 +2,7 @@ import { api } from "@/lib/api-client"
 import type { UploadFileResponse } from "../types/upload"
 
 export const getUploadUrls = async (files: File[], token: string): Promise<UploadFileResponse[]> => {
-  const body = { files: files.map((f) => ({ fileType: f.type })) }
+  const body = { files: files.map((f) => ({ fileType: f.type, size: f.size })) }
   const { data } = await api.post<UploadFileResponse[]>(`/products/images`, body, {
     headers: {
       Authorization: `Bearer ${token}`,

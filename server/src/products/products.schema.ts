@@ -9,6 +9,12 @@ export const productRowSchema = z.object({
   created_by_auth0_id: z.string(),
   created_at: z.string(),
   image_keys: z.array(z.string()).default([]),
+  owner_nickname: z.string(),
+  owner_name: z.string(),
+  owner_picture: z.string(),
+  owner_created_at: z.string(),
+  condition: z.string(),
+  brand: z.string(),
 })
 
 export const createProductSchema = z.object({
@@ -18,4 +24,6 @@ export const createProductSchema = z.object({
   categoryId: z.coerce.number().int(),
   createdByAuth0Id: z.string().min(1),
   imageKeys: z.array(z.string()).default([]),
+  condition: z.string().min(1),
+  brand: z.string().min(1),
 })

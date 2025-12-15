@@ -30,7 +30,9 @@ export function createTestDb() {
       category_id INT REFERENCES categories(id),
       created_by_auth0_id TEXT NOT NULL REFERENCES users(auth0_id),
       created_at TIMESTAMP DEFAULT now(),
-      image_keys JSONB DEFAULT '[]'::jsonb
+      image_keys JSONB DEFAULT '[]'::jsonb,
+      brand TEXT NOT NULL DEFAULT '',
+      condition TEXT NOT NULL DEFAULT 'New'
     );
     
     INSERT INTO users (auth0_id, name, nickname, email, picture, created_at)
@@ -52,11 +54,11 @@ export function createTestDb() {
     (10, 'Shoes', 8, 'shoes'),
     (11, 'Accessories', 8, 'accessories');
 
-    INSERT INTO products (title, description, price, category_id, created_by_auth0_id, image_keys) VALUES
-    ('MacBook Pro 2021', 'Apple laptop with M1 chip', 1200, 3, 'auth0|testuser1', '["macbook1.jpg", "macbook2.jpg"]'::jsonb),
-    ('Dell XPS 13', 'Compact Windows laptop', 950, 3, 'auth0|testuser1', '["dell1.jpg"]'::jsonb),
-    ('iPhone 14', 'Latest Apple iPhone', 999, 6, 'auth0|testuser1', '[]'::jsonb),
-    ('Bose Headphones', 'Noise-cancelling headphones', 250, 7, 'auth0|testuser1', '[]'::jsonb);
+    INSERT INTO products (title, description, price, category_id, created_by_auth0_id, image_keys, brand, condition) VALUES
+    ('MacBook Pro 2021', 'Apple laptop with M1 chip', 1200, 3, 'auth0|testuser1', '["macbook1.jpg", "macbook2.jpg"]'::jsonb, 'Apple', 'New'),
+    ('Dell XPS 13', 'Compact Windows laptop', 950, 3, 'auth0|testuser1', '["dell1.jpg"]'::jsonb, 'Dell', 'New'),
+    ('iPhone 14', 'Latest Apple iPhone', 999, 6, 'auth0|testuser1', '[]'::jsonb, 'Apple', 'New'),
+    ('Bose Headphones', 'Noise-cancelling headphones', 250, 7, 'auth0|testuser1', '[]'::jsonb, 'Bose', 'New');
 `)
 
   const backup = db.backup()

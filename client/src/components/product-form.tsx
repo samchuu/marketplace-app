@@ -8,16 +8,21 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "./ui/field"
 import { Input } from "./ui/input"
 import { InputGroup, InputGroupTextarea, InputGroupAddon, InputGroupText } from "./ui/input-group"
 import type { Product } from "@/features/products/types/product"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu"
 
 interface ProductFormProps {
   product?: Product
   onSubmit: (product: ProductFormData) => void
 }
 
+const CONDITION_OPTIONS = ["Unopened", "New", "Like New", "Used", "Fair"]
+
 export default function ProductForm({ onSubmit, product }: ProductFormProps) {
   const { handleSubmit, control, setValue, getValues } = useForm<ProductFormData>({
     resolver: zodResolver(productFormSchema),
     defaultValues: {
+      brand: product?.brand || "",
+      condition: product?.condition,
       title: product?.title || "",
       description: product?.description || "",
       price: Number(product?.price) || 0,
@@ -34,6 +39,24 @@ export default function ProductForm({ onSubmit, product }: ProductFormProps) {
           control={control}
           render={({ fieldState }) => (
             <ProductImageUploader fieldState={fieldState} product={product} setValue={setValue} getValues={getValues} />
+          )}
+        />
+        <Controller
+          name="brand"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="brand">Brand</FieldLabel>
+              <Input
+                {...field}
+                id="brand"
+                aria-invalid={fieldState.invalid}
+                placeholder="Product brand"
+                autoComplete="off"
+                className="text-sm"
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
           )}
         />
         <Controller
@@ -54,6 +77,31 @@ export default function ProductForm({ onSubmit, product }: ProductFormProps) {
             </Field>
           )}
         />
+        <Controller
+          name="condition"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="condition">Condition</FieldLabel>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" className="w-full text-left justify-start cursor-pointer font-normal pl-3 text-[#737373]">
+                    {field.value || "Select condition"}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" sideOffset={0}>
+                  {CONDITION_OPTIONS.map((condition) => (
+                    <DropdownMenuItem key={condition} onSelect={() => field.onChange(condition)}>
+                      {condition}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </DropdownMenu>
+            </Field>
+          )}
+        />
+
         <Controller
           name="description"
           control={control}
