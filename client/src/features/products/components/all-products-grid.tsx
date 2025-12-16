@@ -13,7 +13,7 @@ export default function AllProductsGrid() {
   return (
     <section className="my-16 text-left">
       <h2 className="text-xl md:text-2xl font-semibold mb-4">All Products</h2>
-      <article className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 pb-0">
+      <article className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 pb-0">
         {allProducts.map((product: Product) => (
           <ProductCard product={product} key={product.id} />
         ))}

@@ -31,3 +31,7 @@ vi.mock("@auth0/auth0-react", async () => {
 vi.mock("date-fns", () => ({
   formatDistanceToNow: () => "2 days ago",
 }))
+
+vi.mock("browser-image-compression", () => ({
+  default: (file: File) => Promise.resolve(file),
+}))
