@@ -9,6 +9,7 @@ import type { Product } from "../types/product"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import imageCompression from "browser-image-compression"
 
 interface ProductImageUploaderProps {
   product?: Product
@@ -19,42 +20,54 @@ interface ProductImageUploaderProps {
 
 export function ProductImageUploader({ product, fieldState, setValue, getValues }: ProductImageUploaderProps) {
   const [previewUrls, setPreviewUrls] = useState<string[]>(product?.imageUrls || [])
+  const [alertMessage, setAlertMessage] = useState<string | null>(null)
   const uploadFilesMutation = useUploadProduct()
   const deleteProductImageMutation = useDeleteProductImage()
-  const [alertMessage, setAlertMessage] = useState<string | null>(null)
   const MAX_IMAGES = 5
-  const MAX_FILE_SIZE_MB = 5
+  const MAX_FILE_SIZE_MB = 0.7
   const placeholderCount = Math.max(0, MAX_IMAGES - previewUrls.length)
 
   const handleFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files?.length) return
     const files = Array.from(e.target.files)
 
-    // Check file size
-    const oversizedFiles = files.filter((file) => file.size > MAX_FILE_SIZE_MB * 1024 * 1024)
-    if (oversizedFiles.length > 0) {
-      setAlertMessage(`Each image must be smaller than ${MAX_FILE_SIZE_MB}MB.`)
-      e.target.value = ""
-      return
+    try {
+      const compressedFiles = await Promise.all(
+        files.map((file) =>
+          imageCompression(file, {
+            maxSizeMB: MAX_FILE_SIZE_MB, // target max size
+            useWebWorker: true,
+          })
+        )
+      )
+
+      // Check image count limit
+      const currentImageCount = previewUrls.length
+      const availableSlots = MAX_IMAGES - currentImageCount
+      if (compressedFiles.length > availableSlots) {
+        setAlertMessage(`You can only upload up to ${MAX_IMAGES} images.`)
+        e.target.value = ""
+        return
+      }
+
+      // Clear alert
+      setAlertMessage(null)
+
+      // Update previews
+      const urls = compressedFiles.map((file) => URL.createObjectURL(file))
+      setPreviewUrls((prev) => [...prev, ...urls])
+
+      // Upload compressed files to S3
+      uploadFilesMutation.mutate(compressedFiles, {
+        onSuccess: (keys) => setValue("imageKeys", [...getValues("imageKeys"), ...keys]),
+      })
+    } catch (err) {
+      console.error("Image compression/upload failed", err)
+      setAlertMessage("Failed to process images. Please try again.")
     }
 
-    const currentImageCount = previewUrls.length
-    const availableSlots = MAX_IMAGES - currentImageCount
-    if (files.length > availableSlots) {
-      setAlertMessage(`You can only upload up to ${MAX_IMAGES} images.`)
-      e.target.value = ""
-      return
-    }
-
-    // Clear alert if everything is okay
-    setAlertMessage(null)
-
-    const urls = files.map((file) => URL.createObjectURL(file))
-    setPreviewUrls((prev) => [...prev, ...urls])
-
-    uploadFilesMutation.mutate(files, {
-      onSuccess: (keys) => setValue("imageKeys", [...getValues("imageKeys"), ...keys]),
-    })
+    // Reset input
+    e.target.value = ""
   }
 
   const handleRemoveImage = async (index: number) => {
