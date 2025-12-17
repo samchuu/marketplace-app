@@ -4,6 +4,7 @@ import "./db/db.ts"
 import productsRoutes from "./products/products.routes.ts"
 import categoriesRoutes from "./categories/categories.routes.ts"
 import usersRoutes from "./users/users.routes.ts"
+import favoritesRoutes from "./favorites/favorites.routes.ts"
 import swaggerUi from "swagger-ui-express"
 import swaggerSpec from "./docs/swagger.ts"
 import { notFoundHandler } from "./middleware/not-found.middleware.ts"
@@ -17,6 +18,7 @@ app.use(cors())
 app.use("/products", productsRoutes)
 app.use("/categories", categoriesRoutes)
 app.use("/users", usersRoutes)
+app.use("/favorites", favoritesRoutes)
 
 if (process.env.NODE_ENV !== "production") {
   app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec))

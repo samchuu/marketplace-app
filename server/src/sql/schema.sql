@@ -22,5 +22,14 @@ CREATE TABLE products (
   price NUMERIC NOT NULL,
   category_id INT REFERENCES categories(id),
   created_by_auth0_id TEXT NOT NULL REFERENCES users(auth0_id),
-  created_at TIMESTAMP DEFAULT now()
+  created_at TIMESTAMP DEFAULT now(),
+  image_keys JSONB NOT NULL DEFAULT '[]'::jsonb,
+  condition TEXT NOT NULL,
+  brand TEXT NOT NULL
+);
+
+CREATE TABLE user_favorites (
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    product_id INT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    PRIMARY KEY (user_id, product_id)
 );
