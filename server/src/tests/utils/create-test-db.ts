@@ -34,6 +34,12 @@ export function createTestDb() {
       brand TEXT NOT NULL DEFAULT '',
       condition TEXT NOT NULL DEFAULT 'New'
     );
+
+    CREATE TABLE user_favorites (
+      user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      product_id INT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+      PRIMARY KEY (user_id, product_id)
+    );
     
     INSERT INTO users (auth0_id, name, nickname, email, picture, created_at)
     VALUES 
