@@ -15,6 +15,12 @@ const options = {
     ],
     components: {
       schemas: {
+        FavoriteResponse: {
+          type: "object",
+          properties: {
+            message: { type: "string", example: "Product added to favorites" },
+          },
+        },
         ProductOwner: {
           type: "object",
           properties: {
@@ -119,7 +125,12 @@ const options = {
       },
     },
   },
-  apis: ["./src/products/products.routes.ts", "./src/categories/categories.routes.ts", "./src/users/users.routes.ts"],
+  apis: [
+    "./src/products/products.routes.ts",
+    "./src/categories/categories.routes.ts",
+    "./src/users/users.routes.ts",
+    "./src/favorites/favorites.routes.ts",
+  ],
 }
 
 const swaggerSpec = swaggerJsdoc(options)

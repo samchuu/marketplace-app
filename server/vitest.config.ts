@@ -5,5 +5,6 @@ export default defineConfig({
     globals: true,
     setupFiles: "./src/tests/setup.ts",
     environment: "node",
+    exclude: ["dist", "node_modules"],
   },
 })
