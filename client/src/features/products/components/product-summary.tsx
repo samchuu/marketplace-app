@@ -15,6 +15,7 @@ export default function ProductSummary({ product }: ProductSummaryProps) {
         <p className="mt-1 text-sm font-medium text-gray-500">{product.brand}</p>
         {!isProductOwner && (
           <Heart
+            aria-label="favorite icon"
             size={24}
             className={`cursor-pointer transition-all duration-300 ease-out transform ${
               isFavorite ? "fill-red-500 stroke-red-500" : "fill-none stroke-gray-400 hover:stroke-red-500"
