@@ -6,7 +6,7 @@ import { insertTestProduct } from "../tests/utils/factories.ts"
 // Mock auth middleware
 vi.mock("../middleware/auth0.middleware.ts", () => ({
   validateAccessToken: (req: any, _res: any, next: any) => {
-    req.auth = { payload: { sub: "auth0|testuser1" } }
+    req.auth = { payload: { sub: "auth0|testuser2" } }
     next()
   },
 }))

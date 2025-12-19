@@ -39,7 +39,7 @@ export const deleteFavorite = asyncHandler(async (req, res) => {
   const productId = Number(req.params.productId)
   if (Number.isNaN(productId)) return res.status(400).json({ error: "Invalid product ID" })
 
-  await favoritesService.removeFavorite(user.id, productId)
+  await favoritesService.removeFavoriteProduct(user.id, productId)
 
   res.status(204).send()
 })
