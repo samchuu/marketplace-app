@@ -5,6 +5,7 @@ import { renderWithProviders } from "../test-providers"
 import type { Product } from "@/features/products/types/product"
 import { MemoryRouter } from "react-router"
 import userEvent from "@testing-library/user-event"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 
 describe("ProductInfo", () => {
   it("should render Edit and Delete buttons when user is owner", async () => {
@@ -38,11 +39,14 @@ describe("ProductInfo", () => {
       },
     }
     const user = userEvent.setup()
+    const queryClient = new QueryClient()
 
     render(
-      <MemoryRouter>
-        <ProductInfo product={product} onDelete={onDelete} />
-      </MemoryRouter>
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter>
+          <ProductInfo product={product} onDelete={onDelete} />
+        </MemoryRouter>
+      </QueryClientProvider>
     )
 
     const deleteBtn = await screen.findByRole("button", { name: /delete/i })
