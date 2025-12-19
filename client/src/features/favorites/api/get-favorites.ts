@@ -1,18 +1,17 @@
 import { useAuth0 } from "@auth0/auth0-react"
 import { useQuery } from "@tanstack/react-query"
 import { getFavorites } from "./favorites"
+import type { Product } from "@/features/products/types/product"
 
-export function useGetFavoriteIds() {
-  const { getAccessTokenSilently, isAuthenticated } = useAuth0()
+export function useGetFavorites() {
+  const { getAccessTokenSilently, isAuthenticated, user } = useAuth0()
 
-  return useQuery<Set<number>>({
-    queryKey: ["favorites"],
-    queryFn: async (): Promise<Set<number>> => {
+  return useQuery<Product[], Error>({
+    queryKey: ["favorites", user?.sub],
+    queryFn: async () => {
       const token = await getAccessTokenSilently()
-      const products = await getFavorites(token)
-      const ids = products.map((p) => p.id)
-      return new Set(ids)
+      return getFavorites(token)
     },
-    enabled: !!isAuthenticated,
+    enabled: isAuthenticated,
   })
 }

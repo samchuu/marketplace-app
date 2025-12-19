@@ -4,7 +4,7 @@ import { addFavoriteProduct, removeFavoriteProduct } from "./favorites"
 
 export const useToggleFavorite = () => {
   const queryClient = useQueryClient()
-  const { getAccessTokenSilently } = useAuth0()
+  const { getAccessTokenSilently, user } = useAuth0()
 
   const toggleMutation = useMutation({
     mutationFn: async ({ productId, isFavorited }: { productId: number; isFavorited: boolean }) => {
@@ -12,24 +12,24 @@ export const useToggleFavorite = () => {
       return isFavorited ? removeFavoriteProduct(productId, token) : addFavoriteProduct(productId, token)
     },
     onMutate: async ({ productId, isFavorited }) => {
-      await queryClient.cancelQueries({ queryKey: ["favorites"] })
-      const previousFavorites = queryClient.getQueryData<Set<number>>(["favorites"])
+      await queryClient.cancelQueries({ queryKey: ["favorite-ids", user?.sub] })
 
-      queryClient.setQueryData<Set<number>>(["favorites"], (old = new Set()) => {
-        const newSet = new Set(old)
-        isFavorited ? newSet.delete(productId) : newSet.add(productId)
-        return newSet
+      const previousIds = queryClient.getQueryData<number[]>(["favorite-ids", user?.sub])
+
+      queryClient.setQueryData<number[]>(["favorite-ids", user?.sub], (old = []) => {
+        return isFavorited ? old.filter((id) => id !== productId) : [...old, productId]
       })
 
-      return { previousFavorites }
+      return { previousIds }
     },
     onError: (_err, _variables, context) => {
-      if (context?.previousFavorites) {
-        queryClient.setQueryData(["favorites"], context.previousFavorites)
+      if (context?.previousIds) {
+        queryClient.setQueryData(["favorite-ids", user?.sub], context.previousIds)
       }
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["favorites"] })
+      queryClient.invalidateQueries({ queryKey: ["favorite-ids", user?.sub] })
+      queryClient.invalidateQueries({ queryKey: ["favorites", user?.sub] })
     },
   })
 
