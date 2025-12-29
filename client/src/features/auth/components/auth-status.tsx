@@ -1,9 +1,9 @@
 import { useAuth0 } from "@auth0/auth0-react"
-import LogoutButton from "./logout-button"
 import SignUpButton from "./signup-button"
 import LoginButton from "./login-button"
-import { Button } from "@/components/ui/button"
 import { Link } from "react-router"
+import { Heart, Upload } from "lucide-react"
+import UserAvatar from "@/features/users/components/user-avatar"
 
 export default function AuthStatus() {
   const { user } = useAuth0()
@@ -11,10 +11,17 @@ export default function AuthStatus() {
   if (user)
     return (
       <>
-        <LogoutButton />
-        <Button>
-          <Link to="/products/new">Add Product</Link>
-        </Button>
+        <Link to="/favorites" className="flex items-center gap-2 text-sm font-medium">
+          <Heart size={24} />
+          Favorites
+        </Link>
+        <UserAvatar />
+        <Link
+          to="/products/new"
+          className="flex items-center gap-2 rounded-full px-6 py-2 bg-primary text-white font-medium text-sm hover:bg-primary/90"
+        >
+          Upload <Upload size={16} />
+        </Link>
       </>
     )
 
