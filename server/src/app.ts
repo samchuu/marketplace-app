@@ -9,6 +9,8 @@ import swaggerUi from "swagger-ui-express"
 import swaggerSpec from "./docs/swagger.ts"
 import { notFoundHandler } from "./middleware/not-found.middleware.ts"
 import { errorHandler } from "./middleware/error.middleware.ts"
+import conversationsRoutes from "./conversations/conversations.routes.ts"
+import messagesRoutes from "./messages/messages.routes.ts"
 
 const app = express()
 
@@ -19,6 +21,8 @@ app.use("/products", productsRoutes)
 app.use("/categories", categoriesRoutes)
 app.use("/users", usersRoutes)
 app.use("/favorites", favoritesRoutes)
+app.use("/conversations", conversationsRoutes)
+app.use("/conversations/:id/messages", messagesRoutes)
 
 if (process.env.NODE_ENV !== "production") {
   app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec))
