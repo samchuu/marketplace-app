@@ -6,19 +6,23 @@ export type ConversationsRow = z.infer<typeof conversationsRowSchema>
 export interface Conversation {
   id: number
   productId: number
-  buyerAuth0Id: string
-  sellerAuth0Id: string
+  productTitle: string
+  otherUserNickname: string
+  otherUserName: string
   lastMessageAt: string
-  createdAt: string
+  otherUserPicture: string
+  latestMessagePreview?: string
 }
 
 export function mapConversation(row: ConversationsRow): Conversation {
   return {
-    id: row.id,
-    productId: row.product_id,
-    buyerAuth0Id: row.buyer_auth0_id,
-    sellerAuth0Id: row.seller_auth0_id,
+    id: Number(row.id),
+    productId: Number(row.product_id),
+    productTitle: row.product_title,
+    otherUserNickname: row.other_user_nickname,
+    otherUserName: row.other_user_name,
+    otherUserPicture: row.other_user_picture,
     lastMessageAt: row.last_message_at,
-    createdAt: row.created_at,
+    latestMessagePreview: row.latest_message,
   }
 }

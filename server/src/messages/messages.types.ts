@@ -6,17 +6,17 @@ export type MessagesRow = z.infer<typeof messagesRowSchema>
 export interface Message {
   id: number
   conversationId: number
-  senderAuth0Id: string
   content: string
   createdAt: string
+  isMine: boolean
 }
 
-export function mapMessage(row: MessagesRow): Message {
+export function mapMessage(row: MessagesRow, currentAuth0Id: string): Message {
   return {
-    id: row.id,
-    conversationId: row.conversation_id,
-    senderAuth0Id: row.sender_auth0_id,
+    id: Number(row.id),
+    conversationId: Number(row.conversation_id),
     content: row.content,
     createdAt: row.created_at,
+    isMine: row.sender_auth0_id === currentAuth0Id,
   }
 }
