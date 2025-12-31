@@ -47,7 +47,7 @@ function App() {
     )
 
   return (
-    <div className="container mx-auto px-6 flex flex-col min-h-dvh">
+    <div className="xl:max-w-7xl mx-auto px-6 flex flex-col min-h-dvh">
       <Navbar />
       <main className="grow">
         <Outlet />

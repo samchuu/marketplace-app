@@ -11,10 +11,11 @@ export const getConversations = asyncHandler(async (req, res) => {
 
 // Get single conversation by ID
 export const getConversationById = asyncHandler(async (req, res) => {
+  const auth0Id = req.auth?.payload.sub!
   const conversationId = Number(req.params.id)
   if (Number.isNaN(conversationId)) return res.status(400).json({ error: "Invalid conversation ID" })
 
-  const conversation = await conversationsService.getConversationById(conversationId)
+  const conversation = await conversationsService.getConversationById(conversationId, auth0Id)
   if (!conversation) return res.status(404).json({ error: "Conversation not found" })
 
   res.json(conversation)

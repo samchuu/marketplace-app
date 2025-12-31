@@ -36,17 +36,13 @@ CREATE TABLE user_favorites (
 
 CREATE TABLE conversations (
   id BIGSERIAL PRIMARY KEY,
-
   product_id BIGINT NOT NULL,
   buyer_auth0_id TEXT NOT NULL,
   seller_auth0_id TEXT NOT NULL,
-
   last_message_at TIMESTAMP NOT NULL DEFAULT NOW(),
   created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-
   CONSTRAINT conversations_unique_pair
     UNIQUE (product_id, buyer_auth0_id, seller_auth0_id),
-
   CONSTRAINT fk_conversations_product
     FOREIGN KEY (product_id)
     REFERENCES products(id)
@@ -55,12 +51,10 @@ CREATE TABLE conversations (
 
 CREATE TABLE messages (
   id BIGSERIAL PRIMARY KEY,
-
   conversation_id BIGINT NOT NULL,
   sender_auth0_id TEXT NOT NULL,
   content TEXT NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-
   CONSTRAINT fk_messages_conversation
     FOREIGN KEY (conversation_id)
     REFERENCES conversations(id)

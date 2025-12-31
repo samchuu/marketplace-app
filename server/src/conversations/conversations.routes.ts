@@ -1,6 +1,6 @@
 import { Router } from "express"
 import { validateAccessToken } from "../middleware/auth0.middleware.ts"
-import { getConversations, getConversationById, createOrGetConversation } from "./converstations.controller.ts"
+import { getConversations, getConversationById, createOrGetConversation } from "./conversations.controller.ts"
 
 const router = Router()
 
