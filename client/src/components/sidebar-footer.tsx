@@ -1,4 +1,4 @@
-import { ChevronsUpDown, CircleUser, Heart, LogOut, Upload } from "lucide-react"
+import { ChevronsUpDown, CircleUser, Heart, Inbox, LogOut, Upload } from "lucide-react"
 import { SheetClose } from "@/components/ui/sheet"
 import {
   DropdownMenu,
@@ -63,6 +63,14 @@ export default function MobileNavFooter() {
                   <DropdownMenuItem className="cursor-pointer">
                     <Heart />
                     Favorites
+                  </DropdownMenuItem>
+                </Link>
+              </SheetClose>
+              <SheetClose asChild>
+                <Link to={"/messages"}>
+                  <DropdownMenuItem className="cursor-pointer">
+                    <Inbox />
+                    Messages
                   </DropdownMenuItem>
                 </Link>
               </SheetClose>
