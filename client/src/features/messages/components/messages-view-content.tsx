@@ -1,0 +1,26 @@
+import type { Conversation } from "@/features/conversations/types/conversation"
+import { useGetConversationMessages } from "../api/get-messages"
+import MessageHeader from "./message-header"
+import MessageInput from "./message-input"
+import Messages from "./messages"
+import MessagesSkeleton from "./messages-skeleton"
+
+interface MessagesViewContentProps {
+  conversation: Conversation
+}
+
+export default function MessagesViewContent({ conversation }: MessagesViewContentProps) {
+  const { data: messages, isLoading, isError, error } = useGetConversationMessages(conversation.id)
+
+  if (isLoading) return <MessagesSkeleton />
+  if (isError) return <div className="text-center mt-10 text-red-500">Error {error.message}</div>
+  if (!messages) return null
+
+  return (
+    <div className="flex-2 flex flex-col h-full bg-gray-100 rounded-xl border">
+      <MessageHeader conversation={conversation} />
+      <Messages messages={messages} />
+      <MessageInput conversation={conversation} />
+    </div>
+  )
+}

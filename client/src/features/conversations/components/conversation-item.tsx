@@ -21,7 +21,7 @@ export default function ConversationItem({ conversation }: ConversationItemProps
           className="rounded-full w-9 h-9 cursor-pointer"
           referrerPolicy="no-referrer"
         />
-        <div>
+        <div className="flex-1 min-w-0">
           <p className="text-xs lg:text-sm font-medium truncate">{conversation.otherUserName}</p>
           <p className="text-xs lg:text-sm py-0.5 lg:py-1 font-semibold text-gray-600 truncate">{conversation.productTitle}</p>
           <p className="text-xs text-gray-500 truncate">{conversation.latestMessagePreview}</p>
