@@ -26,7 +26,7 @@ export default function MessageInput({ conversation }: MessageInputProps) {
           name="content"
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          className="bg-white w-full p-2 rounded-full pl-4 text-sm border focus:outline-none"
+          className="bg-white w-full p-2 rounded-full pl-4 border focus:outline-none"
           type="text"
           placeholder="Type a message..."
         />
