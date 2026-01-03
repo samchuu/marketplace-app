@@ -1,14 +1,18 @@
-import { Outlet } from "react-router"
-import Navbar from "./components/navbar"
-import Footer from "./components/footer"
 import { useAuth0 } from "@auth0/auth0-react"
-import { useEffect } from "react"
 import axios from "axios"
-import { API_URL } from "./config/config"
+import { useEffect } from "react"
+import { Outlet, useLocation } from "react-router"
+import Footer from "./components/footer"
+import Navbar from "./components/navbar"
 import { Spinner } from "./components/ui/spinner"
+import { API_URL } from "./config/config"
 
 function App() {
   const { user, isAuthenticated, isLoading, getAccessTokenSilently } = useAuth0()
+  const location = useLocation()
+
+  // Hide navbar and footer when viewing a specific conversation on mobile
+  const hideLayoutOnMobile = location.pathname.startsWith("/messages/") && location.pathname !== "/messages"
 
   useEffect(() => {
     const init = async () => {
@@ -48,11 +52,15 @@ function App() {
 
   return (
     <div className="xl:max-w-7xl mx-auto px-6 flex flex-col min-h-dvh">
-      <Navbar />
+      <div className={`${hideLayoutOnMobile ? "hidden" : "block"} md:block`}>
+        <Navbar />
+      </div>
       <main className="grow">
         <Outlet />
       </main>
-      <Footer />
+      <div className={`${hideLayoutOnMobile ? "hidden" : "block"} md:block`}>
+        <Footer />
+      </div>
     </div>
   )
 }
