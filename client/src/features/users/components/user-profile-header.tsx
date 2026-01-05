@@ -11,7 +11,7 @@ export default function UserProfileHeader() {
   if (!user) return
 
   return (
-    <div className="flex flex-col gap-4 md:flex-row md:gap-8">
+    <div className="flex flex-col gap-4 md:flex-row md:gap-8 mt-8 lg:mt-16">
       <img
         loading="lazy"
         src={user.picture}

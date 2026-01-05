@@ -1,7 +1,7 @@
+import EmptyView from "@/components/empty-view"
 import { useGetConversations } from "@/features/conversations/api/get-conversations"
 import ConversationsList from "@/features/conversations/components/conversations-list"
 import ConversationsSkeleton from "@/features/conversations/components/conversations-skeleton"
-import MessagesPlaceholder from "@/features/messages/components/messages-placeholder"
 import MessagesSkeleton from "@/features/messages/components/messages-skeleton"
 import MessagesView from "@/features/messages/components/messages-view"
 import { useParams } from "react-router"
@@ -27,7 +27,8 @@ export default function MessagesPage() {
   }
 
   if (isError) return <div className="text-center mt-10 text-red-500">Error {error.message}</div>
-  if (!conversations || conversations.length === 0) return <MessagesPlaceholder />
+  if (!conversations || conversations.length === 0)
+    return <EmptyView title="No conversations yet" description="Once you start a conversation, it will appear here." />
 
   const activeConversation = conversations.find((c) => c.id.toString() === conversationId)
 

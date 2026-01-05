@@ -9,7 +9,7 @@ export default function ConversationsList({ conversations }: ConversationsListPr
   return (
     <div className="flex-1 flex flex-col md:bg-gray-100 rounded-xl overflow-y-auto md:border">
       <h2 className="font-medium text-xl md:text-2xl p-5 border-b">Chats</h2>
-      {conversations?.map((conversation, i) => (
+      {conversations.map((conversation, i) => (
         <ConversationItem key={i} conversation={conversation} />
       ))}
     </div>

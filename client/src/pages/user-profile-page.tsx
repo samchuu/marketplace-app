@@ -3,7 +3,7 @@ import UserProfileTabs from "@/features/users/components/user-profile-tabs"
 
 export default function UserProfilePage() {
   return (
-    <div className="py-8 md:py-16">
+    <div>
       <UserProfileHeader />
       <UserProfileTabs />
     </div>

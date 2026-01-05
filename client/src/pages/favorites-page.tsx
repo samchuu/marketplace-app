@@ -1,3 +1,4 @@
+import EmptyView from "@/components/empty-view"
 import { ProductSkeleton } from "@/components/product-skeleton"
 import { useGetFavorites } from "@/features/favorites/api/get-favorites"
 import { ProductCard } from "@/features/products/components/product-card"
@@ -8,7 +9,9 @@ export default function FavoritesPage() {
 
   if (isLoading) return <ProductSkeleton count={10} />
   if (isError) return <div className="text-center mt-10 text-red-500">Error {error.message}</div>
-  if (favoriteProducts?.length === 0) return <div className="text-center mt-10">You haven’t saved any products yet.</div>
+  if (!favoriteProducts || favoriteProducts.length === 0) {
+    return <EmptyView title="You haven’t saved any products yet." description="Once you save a product, it will appear here." />
+  }
 
   return (
     <div className="mt-6 pb-10 lg:pb-16">

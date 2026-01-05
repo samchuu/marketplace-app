@@ -3,6 +3,7 @@ import type { Product } from "@/features/products/types/product"
 import { useGetUserProducts } from "../api/get-user-products"
 import { ProductSkeleton } from "@/components/product-skeleton"
 import { useParams } from "react-router"
+import EmptyView from "@/components/empty-view"
 
 export default function UserProfileProducts() {
   const { nickname } = useParams()
@@ -14,13 +15,13 @@ export default function UserProfileProducts() {
   return (
     <>
       {userProducts && userProducts.length > 0 ? (
-        <article className="grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-6">
+        <article className="grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-6 pb-8 lg:pb-16">
           {userProducts.map((product: Product) => (
             <ProductCard product={product} key={product.id} />
           ))}
         </article>
       ) : (
-        <p className="text-gray-500">No products yet.</p>
+        <EmptyView title="You haven’t added any products yet." description="Once you add a product, it will appear here." />
       )}
     </>
   )

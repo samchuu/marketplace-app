@@ -29,7 +29,7 @@ export default function SearchBar() {
         placeholder="Search for items"
         onChange={(e) => setSearchTerm(e.target.value)}
         value={searchTerm}
-        className="w-full bg-white pl-4 p-1.5 lg:p-2.5 lg:pl-4 py-2 placeholder:text-sm text-sm rounded-full outline-1"
+        className="w-full bg-white pl-4 p-1.5 lg:p-2.5 lg:pl-4 py-2 placeholder:text-sm rounded-full outline-1"
       />
     </form>
   )
