@@ -11,18 +11,14 @@ export default function UserProfileProducts() {
 
   if (isLoading) return <ProductSkeleton count={10} />
   if (isError) return <div className="py-8 text-red-600">Error loading products. Please try again.</div>
-
+  if (!userProducts || userProducts.length === 0) {
+    return <EmptyView title="No products yet" description={`${nickname} hasn’t added any products yet.`} />
+  }
   return (
-    <>
-      {userProducts && userProducts.length > 0 ? (
-        <article className="grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-6 pb-8 lg:pb-16">
-          {userProducts.map((product: Product) => (
-            <ProductCard product={product} key={product.id} />
-          ))}
-        </article>
-      ) : (
-        <EmptyView title="You haven’t added any products yet." description="Once you add a product, it will appear here." />
-      )}
-    </>
+    <article className="grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-6 pb-8 lg:pb-16">
+      {userProducts.map((product: Product) => (
+        <ProductCard product={product} key={product.id} />
+      ))}
+    </article>
   )
 }
