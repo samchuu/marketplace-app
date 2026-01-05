@@ -2,39 +2,43 @@ import { api } from "@/lib/api-client"
 import type { ProductFormData } from "../schema/product-schema"
 import type { Product } from "../types/product"
 
-export const getProducts = (q?: string): Promise<Product[]> =>
-  api.get<Product[]>("/products", { params: q ? { q } : undefined }).then((res) => res.data)
+export const getProducts = async (q?: string): Promise<Product[]> => {
+  const res = await api.get<Product[]>("/products", { params: q ? { q } : undefined })
+  return res.data
+}
 
-export const getProduct = (id: number): Promise<Product> => api.get<Product>(`/products/${id}`).then((res) => res.data)
+export const getProduct = async (id: number): Promise<Product> => {
+  const res = await api.get<Product>(`/products/${id}`)
+  return res.data
+}
 
-export const addProduct = (formData: ProductFormData, token: string): Promise<Product> =>
-  api
-    .post<Product>(`/products`, formData, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-    .then((res) => res.data)
+export const addProduct = async (formData: ProductFormData, token: string): Promise<Product> => {
+  const res = await api.post<Product>("/products", formData, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  return res.data
+}
 
-export const editProduct = (id: number, formData: ProductFormData, token: string): Promise<Product> =>
-  api
-    .put<Product>(`/products/${id}`, formData, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-    .then((res) => res.data)
+export const editProduct = async (id: number, formData: ProductFormData, token: string): Promise<Product> => {
+  const res = await api.put<Product>(`/products/${id}`, formData, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  return res.data
+}
 
-export const deleteProduct = (id: number, token: string): Promise<Product> =>
-  api
-    .delete<Product>(`/products/${id}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-    .then((res) => res.data)
+export const deleteProduct = async (id: number, token: string): Promise<Product> => {
+  const res = await api.delete<Product>(`/products/${id}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  return res.data
+}
 
 export const deleteProductImage = async (id: number, imageKey: string, token: string): Promise<Product> => {
-  const response = await api.delete(`/products/${id}/images/${imageKey}`, {
+  const res = await api.delete(`/products/${id}/images/${imageKey}`, {
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     },
   })
-
-  return response.data
+  return res.data
 }
