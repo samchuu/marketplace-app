@@ -14,15 +14,28 @@ import { useAuth0 } from "@auth0/auth0-react"
 import { MessagesSquare, Pencil, Trash2 } from "lucide-react"
 import { useNavigate } from "react-router"
 import type { Product } from "../types/product"
+import { useCreateConversation } from "../../conversations/api/create-conversation"
+import { useDeleteProduct } from "../api/delete-product"
 
 interface ProductActionsProps {
   product: Product
-  onDelete: () => void
 }
 
-export default function ProductActions({ product, onDelete }: ProductActionsProps) {
+export default function ProductActions({ product }: ProductActionsProps) {
   const navigate = useNavigate()
   const { user, isAuthenticated } = useAuth0()
+
+  const createConversationMutation = useCreateConversation()
+  const deleteProductMutation = useDeleteProduct()
+
+  const handleDelete = () => deleteProductMutation.mutate(product.id, { onSuccess: () => navigate("/") })
+
+  const handleContactSeller = () =>
+    createConversationMutation.mutate(product.id, {
+      onSuccess: (conversation) => {
+        navigate(`/messages/${conversation.id}`)
+      },
+    })
 
   const isProductOwner = isAuthenticated && user?.sub === product.createdByAuth0Id
 
@@ -44,7 +57,7 @@ export default function ProductActions({ product, onDelete }: ProductActionsProp
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={onDelete}>Continue</AlertDialogAction>
+                <AlertDialogAction onClick={handleDelete}>Continue</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
@@ -59,7 +72,7 @@ export default function ProductActions({ product, onDelete }: ProductActionsProp
           </Button>
         </>
       ) : (
-        <Button className="w-full p-6 font-semibold rounded-full">
+        <Button className="w-full p-6 font-semibold rounded-full" onClick={handleContactSeller}>
           <MessagesSquare size={20} />
           Contact seller
         </Button>

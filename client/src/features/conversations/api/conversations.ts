@@ -9,3 +9,16 @@ export const getConversations = async (token: string): Promise<Conversation[]> =
   })
   return res.data
 }
+
+export const createConversation = async (id: number, token: string) => {
+  const res = await api.post(
+    "/conversations",
+    { productId: id },
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
+  return res.data
+}
