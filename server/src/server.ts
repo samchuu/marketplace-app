@@ -1,8 +1,13 @@
 import app from "./app.ts"
 import dotenv from "dotenv"
+import { createServer } from "http"
+import { initSocket } from "./socket/index.ts"
 
 dotenv.config()
 
-app.listen(process.env.PORT, () => {
+const server = createServer(app)
+initSocket(server)
+
+server.listen(process.env.PORT, () => {
   console.log(`Server running at port ${process.env.PORT}`)
 })
