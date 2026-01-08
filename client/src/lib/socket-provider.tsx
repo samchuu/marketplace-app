@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react"
 import { io, Socket } from "socket.io-client"
 import { useAuth0 } from "@auth0/auth0-react"
+import { API_URL } from "@/config/config"
 
 interface SocketContextValue {
   socket: Socket | null
@@ -19,7 +20,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
 
     const init = async () => {
       const token = await getAccessTokenSilently()
-      const socketInstance = io("http://localhost:4000", { auth: { token } })
+      const socketInstance = io(API_URL, { auth: { token } })
 
       socketRef.current = socketInstance
       setSocket(socketInstance)
