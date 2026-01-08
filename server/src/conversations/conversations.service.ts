@@ -1,5 +1,5 @@
 import { pool } from "../db/db.ts"
-import { mapConversation, type Conversation } from "./conversations.types.ts"
+import { mapConversation, type Conversation, type ConversationParticipants } from "./conversations.types.ts"
 import { getProductById } from "../products/products.service.ts"
 
 // Get all conversations for a user
@@ -94,4 +94,22 @@ export async function getOrCreateConversation(buyerAuth0Id: string, productId: n
     ).rows[0]
 
   return mapConversation(conversationRow)
+}
+
+export async function getConversationParticipants(conversationId: number): Promise<ConversationParticipants | null> {
+  const result = await pool.query(
+    `
+    SELECT buyer_auth0_id, seller_auth0_id
+    FROM conversations
+    WHERE id = $1
+    `,
+    [conversationId],
+  )
+
+  if (!result.rows[0]) return null
+
+  return {
+    buyerAuth0Id: result.rows[0].buyer_auth0_id,
+    sellerAuth0Id: result.rows[0].seller_auth0_id,
+  }
 }

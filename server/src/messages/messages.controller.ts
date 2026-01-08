@@ -1,5 +1,8 @@
+import { io } from "../socket/index.ts"
 import { asyncHandler } from "../utils/async-handler.ts"
 import * as messagesService from "./messages.service.ts"
+import * as conversationsService from "../conversations/conversations.service.ts"
+import { emitToConversation, emitToUser } from "../socket/handlers/messages.ts"
 
 // Get all messages for a conversation
 export const getMessagesByConversation = asyncHandler(async (req, res) => {
@@ -12,14 +15,24 @@ export const getMessagesByConversation = asyncHandler(async (req, res) => {
   res.json(messages)
 })
 
-// Send a message
 export const sendMessage = asyncHandler(async (req, res) => {
   const auth0Id = req.auth?.payload.sub!
   const conversationId = Number(req.params.id)
-  const { content } = req.body
 
+  const { content } = req.body
   if (!content) return res.status(400).json({ error: "Message content is required" })
 
   const message = await messagesService.sendMessage(conversationId, auth0Id, content)
+
+  const participants = await conversationsService.getConversationParticipants(conversationId)
+  if (!participants) return res.status(404).json({ error: "Conversation not found" })
+
+  const { buyerAuth0Id, sellerAuth0Id } = participants
+  const receiverId = auth0Id === buyerAuth0Id ? sellerAuth0Id : buyerAuth0Id
+
+  emitToConversation("new_message", conversationId)
+  emitToUser("conversation_updated", auth0Id, conversationId)
+  emitToUser("conversation_updated", receiverId, conversationId)
+
   res.status(201).json(message)
 })

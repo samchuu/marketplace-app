@@ -14,6 +14,11 @@ export interface Conversation {
   latestMessagePreview?: string
 }
 
+export type ConversationParticipants = {
+  buyerAuth0Id: string
+  sellerAuth0Id: string
+}
+
 export function mapConversation(row: ConversationsRow): Conversation {
   return {
     id: Number(row.id),
