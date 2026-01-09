@@ -12,6 +12,8 @@ export interface Conversation {
   lastMessageAt: string
   otherUserPicture: string
   latestMessagePreview?: string
+  latestMessageReadAt?: string | null
+  latestMessageSenderAuth0Id?: string | null
 }
 
 export type ConversationParticipants = {
@@ -29,5 +31,7 @@ export function mapConversation(row: ConversationsRow): Conversation {
     otherUserPicture: row.other_user_picture,
     lastMessageAt: row.last_message_at,
     latestMessagePreview: row.latest_message,
+    latestMessageReadAt: row.latest_message_read_at ?? null,
+    latestMessageSenderAuth0Id: row.latest_message_sender_auth0_id ?? null,
   }
 }

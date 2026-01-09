@@ -1,18 +1,34 @@
-import { useRef, useEffect } from "react"
+import type { Conversation } from "@/features/conversations/types/conversation"
+import { formatTime } from "@/lib/utils"
+import { Check, CheckCheck } from "lucide-react"
+import { useEffect, useRef } from "react"
+import { useMarkAsRead } from "../api/mark-read-message"
 import type { Message } from "../types/message"
 
 interface MessagesProps {
   messages: Message[]
+  conversation: Conversation
 }
 
-export default function Messages({ messages }: MessagesProps) {
+export default function Messages({ messages, conversation }: MessagesProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const markAsReadMutation = useMarkAsRead(conversation.id)
 
   useEffect(() => {
     if (containerRef.current) {
       containerRef.current.scrollTop = containerRef.current.scrollHeight
     }
   }, [messages])
+
+  useEffect(() => {
+    if (!conversation.id || !messages.length) return
+
+    const hasUnread = messages.some((msg) => !msg.isMine && !msg.readAt)
+    if (!hasUnread) return
+
+    // Only call mutation if there are unread messages
+    markAsReadMutation.mutate()
+  }, [conversation.id, messages])
 
   return (
     <div className="pt-4 px-6 lg:px-0 overflow-y-auto flex-1" ref={containerRef}>
@@ -31,8 +47,15 @@ export default function Messages({ messages }: MessagesProps) {
             >
               {message.content}
             </div>
-            <span className="text-[10px]">
-              {new Date(message.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+
+            <span className="text-[10px]">{formatTime(message.createdAt)}</span>
+            <span>
+              {message.isMine && (
+                <>
+                  {!message.readAt && <Check size={16} />}
+                  {message.readAt && <CheckCheck size={16} />}
+                </>
+              )}
             </span>
           </div>
         )

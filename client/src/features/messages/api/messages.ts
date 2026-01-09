@@ -22,3 +22,16 @@ export const sendMessage = async (token: string, conversationId: number, content
   )
   return res.data
 }
+
+export const markAsRead = async (token: string, conversationId: number): Promise<void> => {
+  await api.patch(
+    `/conversations/${conversationId}/messages/read`,
+    {},
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
+}

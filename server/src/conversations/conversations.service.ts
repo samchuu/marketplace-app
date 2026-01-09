@@ -14,13 +14,15 @@ export async function getConversationsByUser(auth0Id: string): Promise<Conversat
       CASE WHEN c.buyer_auth0_id = $1 THEN seller.name ELSE buyer.name END AS other_user_name,
       CASE WHEN c.buyer_auth0_id = $1 THEN seller.picture ELSE buyer.picture END AS other_user_picture,
       c.last_message_at,
-      m.content AS latest_message
+      m.content AS latest_message,
+      m.read_at AS latest_message_read_at,
+      m.sender_auth0_id AS latest_message_sender_auth0_id
     FROM conversations c
     JOIN products p ON p.id = c.product_id
     JOIN users buyer ON buyer.auth0_id = c.buyer_auth0_id
     JOIN users seller ON seller.auth0_id = c.seller_auth0_id
     LEFT JOIN LATERAL (
-    SELECT content 
+    SELECT content, read_at, sender_auth0_id 
     FROM messages 
     WHERE conversation_id = c.id 
     ORDER BY created_at DESC 
@@ -46,13 +48,15 @@ export async function getConversationById(conversationId: number, auth0Id: strin
       CASE WHEN c.buyer_auth0_id = $2 THEN seller.name ELSE buyer.name END AS other_user_name,
       CASE WHEN c.buyer_auth0_id = $2 THEN seller.picture ELSE buyer.picture END AS other_user_picture,
       c.last_message_at,
-      m.content AS latest_message
+      m.content AS latest_message,
+      m.read_at AS latest_message_read_at,
+      m.sender_auth0_id AS latest_message_sender_auth0_id
     FROM conversations c
     JOIN products p ON p.id = c.product_id
     JOIN users buyer ON buyer.auth0_id = c.buyer_auth0_id
     JOIN users seller ON seller.auth0_id = c.seller_auth0_id
     LEFT JOIN LATERAL (
-      SELECT content 
+      SELECT content, read_at, sender_auth0_id 
       FROM messages 
       WHERE conversation_id = c.id 
       ORDER BY created_at DESC 

@@ -16,6 +16,7 @@ export const useSocketMessages = (conversationId?: number) => {
     const handleNewMessage = () => queryClient.invalidateQueries({ queryKey: ["messages", conversationId] })
 
     socket.on("new_message", handleNewMessage)
+    socket.on("messages_read", handleNewMessage)
 
     return () => {
       socket.emit("leave_conversation", conversationId)

@@ -38,3 +38,16 @@ export async function sendMessage(conversationId: number, senderAuth0Id: string,
 
   return mapMessage(inserted.rows[0], senderAuth0Id)
 }
+
+export async function markConversationRead(conversationId: number, readerId: string) {
+  await pool.query(
+    `
+    UPDATE messages
+    SET read_at = NOW()
+    WHERE conversation_id = $1
+      AND sender_auth0_id != $2
+      AND read_at IS NULL
+    `,
+    [conversationId, readerId],
+  )
+}

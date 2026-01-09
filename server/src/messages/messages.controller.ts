@@ -36,3 +36,21 @@ export const sendMessage = asyncHandler(async (req, res) => {
 
   res.status(201).json(message)
 })
+
+export const markConversationRead = asyncHandler(async (req, res) => {
+  const auth0Id = req.auth?.payload.sub!
+  const conversationId = Number(req.params.id)
+
+  await messagesService.markConversationRead(conversationId, auth0Id)
+
+  const participants = await conversationsService.getConversationParticipants(conversationId)
+  if (!participants) return res.sendStatus(404)
+
+  // Notify sender that messages were read
+  const senderId = auth0Id === participants.buyerAuth0Id ? participants.sellerAuth0Id : participants.buyerAuth0Id
+
+  emitToUser("messages_read", senderId, conversationId)
+  emitToConversation("conversation_updated", conversationId)
+
+  res.sendStatus(204)
+})

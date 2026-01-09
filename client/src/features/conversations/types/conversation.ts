@@ -7,4 +7,6 @@ export interface Conversation {
   otherUserName: string
   lastMessageAt: string
   latestMessagePreview?: string
+  latestMessageReadAt?: string | null
+  latestMessageSenderAuth0Id?: string | null
 }
