@@ -9,6 +9,7 @@ export interface Message {
   content: string
   createdAt: string
   isMine: boolean
+  readAt?: string | null
 }
 
 export function mapMessage(row: MessagesRow, currentAuth0Id: string): Message {
@@ -18,5 +19,6 @@ export function mapMessage(row: MessagesRow, currentAuth0Id: string): Message {
     content: row.content,
     createdAt: row.created_at,
     isMine: row.sender_auth0_id === currentAuth0Id,
+    readAt: row.read_at,
   }
 }

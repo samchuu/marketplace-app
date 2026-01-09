@@ -21,7 +21,7 @@ export default function MessagesViewContent({ conversation }: MessagesViewConten
   return (
     <div className="flex-2 flex flex-col h-full bg-gray-100 rounded-xl border">
       <MessageHeader conversation={conversation} />
-      <Messages messages={messages} />
+      <Messages messages={messages} conversation={conversation} />
       <MessageInput conversation={conversation} />
     </div>
   )

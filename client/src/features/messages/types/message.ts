@@ -4,4 +4,5 @@ export interface Message {
   content: string
   createdAt: string
   isMine: boolean
+  readAt: string
 }
