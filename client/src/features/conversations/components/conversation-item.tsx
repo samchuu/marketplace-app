@@ -42,7 +42,9 @@ export default function ConversationItem({ conversation }: ConversationItemProps
               <p className="truncate text-gray-500">{conversation.latestMessagePreview}</p>
             </div>
             {conversation.unreadCount > 0 && (
-              <p className="rounded-full bg-red-500 text-white py-0.5 min-w-5 text-center font-medium">{conversation.unreadCount}</p>
+              <p className="rounded-full bg-red-500 text-white py-0.5 min-w-5 text-center font-medium text-xs">
+                {conversation.unreadCount}
+              </p>
             )}
           </div>
         </div>

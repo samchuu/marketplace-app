@@ -41,7 +41,7 @@ export default function MessagesPage() {
         <ConversationsList conversations={conversations} />
         <MessagesView conversation={activeConversation} />
       </div>
-      <div className="md:hidden -mx-6 h-dvh">
+      <div className="md:hidden -mx-6">
         {conversationId ? <MessagesView conversation={activeConversation} /> : <ConversationsList conversations={conversations} />}
       </div>
     </>
