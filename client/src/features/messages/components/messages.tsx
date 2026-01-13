@@ -31,32 +31,32 @@ export default function Messages({ messages, conversation }: MessagesProps) {
   }, [conversation.id, messages])
 
   return (
-    <div className="pt-4 px-6 lg:px-0 overflow-y-auto flex-1" ref={containerRef}>
+    <div className="py-4 px-6 lg:px-0 overflow-y-auto flex-1" ref={containerRef}>
       {messages.map((message: Message, index: number) => {
         const isFirstInGroup = index === 0 || messages[index - 1].isMine !== message.isMine
 
         return (
           <div
             key={message.id}
-            className={`flex gap-2 items-center ${message.isMine ? "justify-end" : "justify-start"} ${
-              isFirstInGroup ? "mt-4" : "mt-1"
-            } lg:px-5`}
+            className={`flex gap-2 items-center lg:px-5 
+            ${isFirstInGroup ? "mt-4" : "mt-1"} 
+            ${message.isMine ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`px-3 py-2 text-sm rounded-md max-w-3xs sm:max-w-md ${message.isMine ? "bg-blue-500 text-white" : "bg-gray-200"}`}
+              className={`flex items-end gap-2 px-4 py-2 max-w-3xs sm:max-w-md rounded-2xl shadow-sm 
+                ${message.isMine ? "bg-gray-200" : "bg-white"}`}
             >
-              {message.content}
+              <div className="text-sm">{message.content}</div>
+              <span className="text-[10px]">{formatTime(message.createdAt)}</span>
+              <span>
+                {message.isMine && (
+                  <>
+                    {!message.readAt && <Check size={16} className="text-gray-400" />}
+                    {message.readAt && <CheckCheck size={16} className="text-gray-900" />}
+                  </>
+                )}
+              </span>
             </div>
-
-            <span className="text-[10px]">{formatTime(message.createdAt)}</span>
-            <span>
-              {message.isMine && (
-                <>
-                  {!message.readAt && <Check size={16} />}
-                  {message.readAt && <CheckCheck size={16} />}
-                </>
-              )}
-            </span>
           </div>
         )
       })}

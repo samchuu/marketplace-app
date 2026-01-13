@@ -9,4 +9,5 @@ export interface Conversation {
   latestMessagePreview?: string
   latestMessageReadAt?: string | null
   latestMessageSenderAuth0Id?: string | null
+  unreadCount: number
 }

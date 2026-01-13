@@ -14,6 +14,7 @@ export interface Conversation {
   latestMessagePreview?: string
   latestMessageReadAt?: string | null
   latestMessageSenderAuth0Id?: string | null
+  unreadCount: number
 }
 
 export type ConversationParticipants = {
@@ -33,5 +34,6 @@ export function mapConversation(row: ConversationsRow): Conversation {
     latestMessagePreview: row.latest_message,
     latestMessageReadAt: row.latest_message_read_at ?? null,
     latestMessageSenderAuth0Id: row.latest_message_sender_auth0_id ?? null,
+    unreadCount: Number(row.unread_count),
   }
 }

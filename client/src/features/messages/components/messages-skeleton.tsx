@@ -14,7 +14,7 @@ export default function MessagesSkeleton() {
           <div className="px-3 py-2 bg-gray-300 rounded-md max-w-3xs sm:max-w-md h-10 w-48 animate-pulse"></div>
         </div>
         <div className="flex justify-end mt-4 lg:px-5">
-          <div className="px-3 py-2 bg-blue-300 rounded-md max-w-3xs sm:max-w-md h-10 w-36 animate-pulse"></div>
+          <div className="px-3 py-2 bg-gray-300 rounded-md max-w-3xs sm:max-w-md h-10 w-36 animate-pulse"></div>
         </div>
       </div>
       <div className="py-4">

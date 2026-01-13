@@ -11,4 +11,5 @@ export const conversationsRowSchema = z.object({
   latest_message: z.string().optional(),
   latest_message_read_at: z.string().nullable().optional(),
   latest_message_sender_auth0_id: z.string().nullable().optional(),
+  unread_count: z.number().optional(),
 })

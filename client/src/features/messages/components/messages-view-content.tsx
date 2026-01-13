@@ -19,7 +19,7 @@ export default function MessagesViewContent({ conversation }: MessagesViewConten
   if (!messages) return null
 
   return (
-    <div className="flex-2 flex flex-col h-full bg-gray-100 rounded-xl border">
+    <div className="flex-2 flex flex-col h-full bg-[#FBFBFB] rounded-xl border">
       <MessageHeader conversation={conversation} />
       <Messages messages={messages} conversation={conversation} />
       <MessageInput conversation={conversation} />

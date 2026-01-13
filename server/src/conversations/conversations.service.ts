@@ -16,7 +16,13 @@ export async function getConversationsByUser(auth0Id: string): Promise<Conversat
       c.last_message_at,
       m.content AS latest_message,
       m.read_at AS latest_message_read_at,
-      m.sender_auth0_id AS latest_message_sender_auth0_id
+      m.sender_auth0_id AS latest_message_sender_auth0_id,
+    (SELECT COUNT(*) 
+    FROM messages msg 
+    WHERE msg.conversation_id = c.id 
+       AND msg.read_at IS NULL 
+       AND msg.sender_auth0_id != $1
+    ) AS unread_count
     FROM conversations c
     JOIN products p ON p.id = c.product_id
     JOIN users buyer ON buyer.auth0_id = c.buyer_auth0_id
@@ -50,7 +56,13 @@ export async function getConversationById(conversationId: number, auth0Id: strin
       c.last_message_at,
       m.content AS latest_message,
       m.read_at AS latest_message_read_at,
-      m.sender_auth0_id AS latest_message_sender_auth0_id
+      m.sender_auth0_id AS latest_message_sender_auth0_id,
+    (SELECT COUNT(*) 
+    FROM messages msg 
+    WHERE msg.conversation_id = c.id 
+       AND msg.read_at IS NULL 
+       AND msg.sender_auth0_id != $1
+    ) AS unread_count
     FROM conversations c
     JOIN products p ON p.id = c.product_id
     JOIN users buyer ON buyer.auth0_id = c.buyer_auth0_id
