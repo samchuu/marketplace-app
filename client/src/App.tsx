@@ -1,11 +1,10 @@
 import { useAuth0 } from "@auth0/auth0-react"
-import axios from "axios"
 import { useEffect } from "react"
 import { Outlet, useLocation } from "react-router"
 import Footer from "./components/footer"
 import Navbar from "./components/navbar"
 import { Spinner } from "./components/ui/spinner"
-import { API_URL } from "./config/config"
+import { syncUser } from "./features/users/api/users"
 
 function App() {
   const { user, isAuthenticated, isLoading, getAccessTokenSilently } = useAuth0()
@@ -20,27 +19,13 @@ function App() {
 
       try {
         const token = await getAccessTokenSilently()
-        await axios.post(
-          `${API_URL}/users/sync`,
-          {
-            name: user.name,
-            nickname: user.nickname,
-            email: user.email,
-            picture: user.picture,
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        )
+        await syncUser(user, token)
       } catch (err) {
         console.error("Failed to initialize user:", err)
       }
     }
 
     init()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, user])
 
   if (isLoading)
