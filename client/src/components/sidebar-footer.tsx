@@ -1,4 +1,4 @@
-import { ChevronsUpDown, CircleUser, Heart, Inbox, LogOut, Upload } from "lucide-react"
+import { ChevronsUpDown, CircleUser, Dot, Heart, Inbox, LogOut, Upload } from "lucide-react"
 import { SheetClose } from "@/components/ui/sheet"
 import {
   DropdownMenu,
@@ -13,7 +13,11 @@ import { useAuth0 } from "@auth0/auth0-react"
 import { Link } from "react-router"
 import LogoutButton from "@/features/auth/components/logout-button"
 
-export default function MobileNavFooter() {
+interface MobileNavFooterProps {
+  hasUnreadMessages: boolean
+}
+
+export default function MobileNavFooter({ hasUnreadMessages }: MobileNavFooterProps) {
   const { isMobile } = useSidebar()
   const { user } = useAuth0()
   if (!user) return
@@ -67,11 +71,12 @@ export default function MobileNavFooter() {
                 </Link>
               </SheetClose>
               <SheetClose asChild>
-                <Link to={"/messages"}>
+                <Link to={"/messages"} className="relative">
                   <DropdownMenuItem className="cursor-pointer">
                     <Inbox />
                     Messages
                   </DropdownMenuItem>
+                  {hasUnreadMessages && <Dot size={30} className="text-red-500 absolute -top-1 left-1.5" />}
                 </Link>
               </SheetClose>
             </DropdownMenuGroup>

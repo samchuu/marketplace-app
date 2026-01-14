@@ -1,6 +1,6 @@
 import { io } from "../index.ts"
 
-type SocketEvent = "new_message" | "conversation_updated" | "messages_read"
+type SocketEvent = "new_message" | "conversation_updated" | "messages_read" | "new_message_notification"
 
 export function emitToConversation(event: SocketEvent, conversationId: number) {
   io.to(`conversation:${conversationId}`).emit(event, { conversationId })

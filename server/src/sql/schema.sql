@@ -55,6 +55,7 @@ CREATE TABLE messages (
   sender_auth0_id TEXT NOT NULL,
   content TEXT NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  read_at TIMESTAMP, 
   CONSTRAINT fk_messages_conversation
     FOREIGN KEY (conversation_id)
     REFERENCES conversations(id)

@@ -9,7 +9,11 @@ import { Separator } from "./ui/separator"
 import { SidebarProvider } from "./ui/sidebar"
 import MobileNavFooter from "./sidebar-footer"
 
-export default function MobileNav() {
+interface MobileNavProps {
+  hasUnreadMessages: boolean
+}
+
+export default function MobileNav({ hasUnreadMessages }: MobileNavProps) {
   const { data: categories, isLoading, isError } = useGetCategories()
 
   const { user } = useAuth0()
@@ -40,7 +44,13 @@ export default function MobileNav() {
           </SidebarProvider>
         </SheetHeader>
         <SheetFooter className="lg:hidden">
-          {user ? <SidebarProvider className="mt-auto flex flex-col gap-2 min-h-0">{<MobileNavFooter />}</SidebarProvider> : <AuthStatus />}
+          {user ? (
+            <SidebarProvider className="mt-auto flex flex-col gap-2 min-h-0">
+              {<MobileNavFooter hasUnreadMessages={hasUnreadMessages} />}
+            </SidebarProvider>
+          ) : (
+            <AuthStatus hasUnreadMessages={hasUnreadMessages} />
+          )}
         </SheetFooter>
       </SheetContent>
     </Sheet>

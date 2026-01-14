@@ -33,6 +33,7 @@ export const sendMessage = asyncHandler(async (req, res) => {
   emitToConversation("new_message", conversationId)
   emitToUser("conversation_updated", auth0Id, conversationId)
   emitToUser("conversation_updated", receiverId, conversationId)
+  emitToUser("new_message_notification", receiverId, conversationId)
 
   res.status(201).json(message)
 })
