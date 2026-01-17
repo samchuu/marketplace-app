@@ -9,6 +9,7 @@ import {
   updateProduct,
   getProductUploadUrls,
 } from "./products.controller.ts"
+import { imageUploadLimiter, productCreationLimiter } from "../middleware/rate-limiter.ts"
 
 const router: Router = Router()
 
@@ -83,7 +84,7 @@ router.get("/:id", getProduct)
  *             schema:
  *               $ref: '#/components/schemas/Product'
  */
-router.post("/", validateAccessToken, createProduct)
+router.post("/", validateAccessToken, productCreationLimiter, createProduct)
 /**
  * @openapi
  * /products/images:
@@ -129,7 +130,7 @@ router.post("/", validateAccessToken, createProduct)
  *       401:
  *         description: Unauthorized - missing or invalid token
  */
-router.post("/images", validateAccessToken, getProductUploadUrls)
+router.post("/images", validateAccessToken, imageUploadLimiter, getProductUploadUrls)
 /**
  * @openapi
  * /products/{id}:

@@ -1,6 +1,7 @@
 import { Router } from "express"
 import { validateAccessToken } from "../middleware/auth0.middleware.ts"
 import { getConversations, getConversationById, createOrGetConversation } from "./conversations.controller.ts"
+import { conversationLimiter } from "../middleware/rate-limiter.ts"
 
 const router = Router()
 
@@ -98,6 +99,6 @@ router.get("/:id", validateAccessToken, getConversationById)
  *       404:
  *         description: Product not found
  */
-router.post("/", validateAccessToken, createOrGetConversation)
+router.post("/", validateAccessToken, conversationLimiter, createOrGetConversation)
 
 export default router
