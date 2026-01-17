@@ -1,6 +1,7 @@
 import { Router } from "express"
 import { validateAccessToken } from "../middleware/auth0.middleware.ts"
 import { getMessagesByConversation, markConversationRead, sendMessage } from "./messages.controller.ts"
+import { messageLimiter } from "../middleware/rate-limiter.ts"
 
 const router = Router({ mergeParams: true })
 
@@ -81,7 +82,7 @@ router.get("/", validateAccessToken, getMessagesByConversation)
  *       404:
  *         description: Conversation not found
  */
-router.post("/", validateAccessToken, sendMessage)
+router.post("/", validateAccessToken, messageLimiter, sendMessage)
 
 /**
  * @openapi

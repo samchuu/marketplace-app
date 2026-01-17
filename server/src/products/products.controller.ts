@@ -108,10 +108,12 @@ export const getProductUploadUrls = asyncHandler(async (req, res) => {
   if (!auth0Id) return res.status(401).json({ error: "Unauthorized" })
 
   const MAX_FILE_SIZE = 5 * 1024 * 1024
+  const MAX_FILES = 5
   const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"]
 
   const { files } = req.body
   if (!files || !Array.isArray(files) || files.length === 0) return res.status(400).json({ error: "No files provided" })
+  if (files.length > MAX_FILES) return res.status(400).json({ error: `Maximum ${MAX_FILES} images allowed per upload` })
 
   for (const file of files) {
     if (!file.fileType || !ALLOWED_TYPES.includes(file.fileType)) {
