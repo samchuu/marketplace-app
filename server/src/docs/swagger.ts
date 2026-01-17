@@ -114,6 +114,35 @@ const options = {
           },
           required: ["name", "nickname", "email", "picture"],
         },
+        Conversation: {
+          type: "object",
+          properties: {
+            id: { type: "integer" },
+            productId: { type: "integer" },
+            productTitle: { type: "string" },
+            otherUserNickname: { type: "string" },
+            otherUserName: { type: "string" },
+            otherUserPicture: { type: "string" },
+            lastMessageAt: { type: "string", format: "date-time" },
+            latestMessagePreview: { type: "string", nullable: true },
+            latestMessageReadAt: { type: "string", format: "date-time", nullable: true },
+            latestMessageSenderAuth0Id: { type: "string", nullable: true },
+            unreadCount: { type: "integer" },
+          },
+          required: ["id", "productId", "productTitle", "otherUserNickname", "otherUserName", "lastMessageAt"],
+        },
+        Message: {
+          type: "object",
+          properties: {
+            id: { type: "integer" },
+            conversationId: { type: "integer" },
+            senderAuth0Id: { type: "string" },
+            content: { type: "string" },
+            createdAt: { type: "string", format: "date-time" },
+            readAt: { type: "string", format: "date-time", nullable: true },
+          },
+          required: ["id", "conversationId", "senderAuth0Id", "content", "createdAt"],
+        },
       },
       securitySchemes: {
         bearerAuth: {
@@ -130,6 +159,8 @@ const options = {
     "./src/categories/categories.routes.ts",
     "./src/users/users.routes.ts",
     "./src/favorites/favorites.routes.ts",
+    "./src/conversations/conversations.routes.ts",
+    "./src/messages/messages.routes.ts",
   ],
 }
 

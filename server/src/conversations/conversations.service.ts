@@ -61,7 +61,7 @@ export async function getConversationById(conversationId: number, auth0Id: strin
     FROM messages msg 
     WHERE msg.conversation_id = c.id 
        AND msg.read_at IS NULL 
-       AND msg.sender_auth0_id != $1
+       AND msg.sender_auth0_id != $2
     ) AS unread_count
     FROM conversations c
     JOIN products p ON p.id = c.product_id
