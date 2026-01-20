@@ -11,11 +11,14 @@ import { notFoundHandler } from "./middleware/not-found.middleware.ts"
 import { errorHandler } from "./middleware/error.middleware.ts"
 import conversationsRoutes from "./conversations/conversations.routes.ts"
 import messagesRoutes from "./messages/messages.routes.ts"
+import healthRoutes from "./health/health.routes.ts"
 
 const app = express()
 
 app.use(express.json())
 app.use(cors())
+
+app.use("/health", healthRoutes)
 
 app.use("/products", productsRoutes)
 app.use("/categories", categoriesRoutes)

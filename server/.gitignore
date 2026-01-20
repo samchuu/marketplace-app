@@ -22,11 +22,5 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Multer upload folder
-uploads/
-
-# Optional: cloudinary temp files if any
+# Temporary files
 *.tmp
-
-# Notes
-notes.txt
