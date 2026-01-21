@@ -36,7 +36,9 @@ A full-stack marketplace application that enables users to create, browse, and m
 ## Tech Stack
 
 **Frontend:** React, TypeScript, Tailwind CSS, TanStack Query, React Router, React Hook Form, Zod, Socket.io-client
+
 **Backend:** Node.js, Express, TypeScript, PostgreSQL, Socket.io, Auth0, AWS S3, CloudFront, Zod
+
 **Testing & Dev Tools:** Vite, Vitest, React Testing Library, MSW, Supertest, ESLint, Prettier
 
 ## Architecture
