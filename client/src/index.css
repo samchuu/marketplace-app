@@ -123,6 +123,10 @@
   }
 }
 
+body {
+  overflow-x: hidden;
+}
+
 .swiper-pagination-bullet {
   background: #d1d5db;
   width: 8px;

@@ -23,19 +23,22 @@ interface ProductActionsProps {
 
 export default function ProductActions({ product }: ProductActionsProps) {
   const navigate = useNavigate()
-  const { user, isAuthenticated } = useAuth0()
+  const { user, isAuthenticated, loginWithRedirect } = useAuth0()
 
   const createConversationMutation = useCreateConversation()
   const deleteProductMutation = useDeleteProduct()
 
   const handleDelete = () => deleteProductMutation.mutate(product.id, { onSuccess: () => navigate("/") })
 
-  const handleContactSeller = () =>
+  const handleContactSeller = () => {
+    if (!isAuthenticated) return loginWithRedirect()
+
     createConversationMutation.mutate(product.id, {
       onSuccess: (conversation) => {
         navigate(`/messages/${conversation.id}`)
       },
     })
+  }
 
   const isProductOwner = isAuthenticated && user?.sub === product.createdByAuth0Id
 
