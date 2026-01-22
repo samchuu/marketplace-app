@@ -10,6 +10,9 @@
 
 A full-stack marketplace application that enables users to create, browse, and manage product listings, engage in real-time messaging, and maintain a list of favorite products.
 
+- [Demo #1 - Search/Favorites/CRUD operations](https://github.com/user-attachments/assets/3a1c2d92-3895-49c1-87ca-fee48d7d538f)
+- [Demo #2 - Messaging feature](https://github.com/user-attachments/assets/a46ce71d-17cc-40f8-805d-f33a87ea8350)
+
 ## Features
 
 ### Core Functionality
