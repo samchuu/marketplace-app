@@ -115,10 +115,11 @@ export default function ProductForm({ onSubmit, product }: ProductFormProps) {
                   placeholder="Product description"
                   rows={6}
                   className="min-h-24 resize-none text-sm"
+                  onChange={(e) => field.onChange(e.target.value.slice(0, 400))}
                   aria-invalid={fieldState.invalid}
                 />
                 <InputGroupAddon align="block-end">
-                  <InputGroupText className="tabular-nums">{field.value.length}/100 characters</InputGroupText>
+                  <InputGroupText className="tabular-nums">{field.value.length}/400 characters</InputGroupText>
                 </InputGroupAddon>
               </InputGroup>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -133,7 +134,8 @@ export default function ProductForm({ onSubmit, product }: ProductFormProps) {
               <FieldLabel htmlFor="price">Price</FieldLabel>
               <Input
                 {...field}
-                onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
+                onChange={(e) => field.onChange(parseFloat(e.target.value) || "")}
+                value={field.value === 0 ? "" : field.value}
                 id="price"
                 aria-invalid={fieldState.invalid}
                 placeholder="Price"

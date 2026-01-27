@@ -22,7 +22,7 @@ export default function SearchPage() {
         <SearchBar />
       </div>
       <h2 className="font-semibold text-lg">Search results for "{searchTerm}"</h2>
-      <article className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 mt-6">
+      <article className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 mt-6">
         {products.map((product: Product) => (
           <ProductCard product={product} key={product.id} />
         ))}
