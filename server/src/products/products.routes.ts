@@ -8,6 +8,7 @@ import {
   getProducts,
   updateProduct,
   getProductUploadUrls,
+  patchProductStatus,
 } from "./products.controller.ts"
 import { imageUploadLimiter, productCreationLimiter } from "../middleware/rate-limiter.ts"
 
@@ -163,6 +164,55 @@ router.post("/images", validateAccessToken, imageUploadLimiter, getProductUpload
  *         description: Product not found
  */
 router.put("/:id", validateAccessToken, updateProduct)
+/**
+ * @openapi
+ * /products/{id}/status:
+ *   patch:
+ *     summary: Update the status of a product
+ *     description: |
+ *       Updates the `status` field of a product. Valid statuses are `"available"`, `"reserved"`, and `"sold"`.
+ *       Requires a valid Auth0 JWT.
+ *     tags:
+ *       - Products
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: The ID of the product to update.
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               status:
+ *                 type: string
+ *                 enum:
+ *                   - available
+ *                   - reserved
+ *                   - sold
+ *             required:
+ *               - status
+ *     responses:
+ *       200:
+ *         description: Product status updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Product'
+ *       400:
+ *         description: Invalid status or request payload
+ *       401:
+ *         description: Unauthorized - missing or invalid token
+ *       404:
+ *         description: Product not found
+ */
+router.patch("/:id/status", validateAccessToken, patchProductStatus)
 /**
  * @openapi
  * /products/{id}:

@@ -1,7 +1,7 @@
 import { DeleteObjectCommand } from "@aws-sdk/client-s3"
 import { s3Client } from "../aws/s3-client.ts"
 import { asyncHandler } from "../utils/async-handler.ts"
-import { createProductSchema } from "./products.schema.ts"
+import { createProductSchema, updateProductStatusSchema } from "./products.schema.ts"
 import * as productsService from "./products.service.ts"
 
 export const getProducts = asyncHandler(async (req, res) => {
@@ -72,6 +72,22 @@ export const updateProduct = asyncHandler(async (req, res) => {
   if (!updatedProduct) return res.status(404).json({ error: "Product not found" })
 
   res.json(updatedProduct)
+})
+
+export const patchProductStatus = asyncHandler(async (req, res) => {
+  const auth0Id = req.auth?.payload.sub
+  if (!auth0Id) return res.status(401).json({ error: "Unauthorized" })
+  const id = Number(req.params.id)
+
+  const parsed = updateProductStatusSchema.safeParse(req.body)
+  if (!parsed.success) return res.status(400).json({ error: parsed.error })
+
+  const { status } = parsed.data
+
+  const updatedProduct = await productsService.updateProductStatus(id, status)
+  if (!updatedProduct) return res.status(404).json({ error: "Product not found" })
+
+  res.status(200).json(updatedProduct)
 })
 
 export const deleteProduct = asyncHandler(async (req, res) => {

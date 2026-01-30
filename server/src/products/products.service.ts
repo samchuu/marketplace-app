@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto"
 import { pool } from "../db/db.ts"
-import { mapProduct, type CreateProduct, type Product, type ProductRow } from "./products.types.ts"
+import { mapProduct, type CreateProduct, type Product, type ProductRow, type ProductStatus } from "./products.types.ts"
 import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3"
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner"
 import { s3Client } from "../aws/s3-client.ts"
@@ -63,6 +63,18 @@ export async function updateProductById(id: number, data: CreateProduct): Promis
      WHERE id=$9
      RETURNING *`,
     [title, description, price, categoryId, createdByAuth0Id, JSON.stringify(imageKeys), condition, brand, id],
+  )
+
+  return result.rows[0] ? mapProduct(result.rows[0]) : null
+}
+
+export async function updateProductStatus(id: number, status: ProductStatus): Promise<Product | null> {
+  const result = await pool.query<ProductRow>(
+    `UPDATE products
+     SET status=$1
+     WHERE id=$2
+     RETURNING *`,
+    [status, id],
   )
 
   return result.rows[0] ? mapProduct(result.rows[0]) : null

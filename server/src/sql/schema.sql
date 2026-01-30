@@ -25,7 +25,8 @@ CREATE TABLE products (
   created_at TIMESTAMP DEFAULT now(),
   image_keys JSONB NOT NULL DEFAULT '[]'::jsonb,
   condition TEXT NOT NULL,
-  brand TEXT NOT NULL
+  brand TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'available'
 );
 
 CREATE TABLE user_favorites (
