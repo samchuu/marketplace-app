@@ -25,6 +25,7 @@ describe("Products Controller", () => {
       expect(res.body[0]).toHaveProperty("categoryId")
       expect(res.body[0]).toHaveProperty("brand")
       expect(res.body[0]).toHaveProperty("condition")
+      expect(res.body[0]).toHaveProperty("status")
       expect(res.body[0].owner).toHaveProperty("createdAt")
     })
   })
@@ -101,6 +102,20 @@ describe("Products Controller", () => {
       expect(res.body.imageUrls).toHaveLength(2)
       expect(res.body.brand).toBe("Updated Test Brand")
       expect(res.body.condition).toBe("Refurbished")
+    })
+  })
+
+  describe("PATCH /product/:id/status", () => {
+    it("should update the product status", async () => {
+      const { id: productId } = await insertTestProduct()
+      const res = await request(app).patch(`/products/${productId}/status`).send({ status: "sold" })
+
+      expect(res.status).toBe(200)
+      expect(res.body).toHaveProperty("id", productId)
+      expect(res.body).toHaveProperty("status", "sold")
+
+      const updatedProductRes = await request(app).get(`/products/${productId}`)
+      expect(updatedProductRes.body).toHaveProperty("status", "sold")
     })
   })
 

@@ -15,6 +15,7 @@ export const productRowSchema = z.object({
   owner_created_at: z.string(),
   condition: z.string(),
   brand: z.string(),
+  status: z.enum(["available", "reserved", "sold"]),
 })
 
 export const createProductSchema = z.object({
@@ -26,4 +27,8 @@ export const createProductSchema = z.object({
   imageKeys: z.array(z.string()).default([]),
   condition: z.string().min(1),
   brand: z.string().min(1),
+})
+
+export const updateProductStatusSchema = z.object({
+  status: z.enum(["available", "reserved", "sold"]),
 })

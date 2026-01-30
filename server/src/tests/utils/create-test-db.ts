@@ -32,7 +32,8 @@ export function createTestDb() {
       created_at TIMESTAMP DEFAULT now(),
       image_keys JSONB DEFAULT '[]'::jsonb,
       brand TEXT NOT NULL DEFAULT '',
-      condition TEXT NOT NULL DEFAULT 'New'
+      condition TEXT NOT NULL DEFAULT 'New',
+      status TEXT NOT NULL DEFAULT 'available'
     );
 
     CREATE TABLE user_favorites (

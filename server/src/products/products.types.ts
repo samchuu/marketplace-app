@@ -12,6 +12,8 @@ export type ProductOwner = {
   createdAt: string
 }
 
+export type ProductStatus = "available" | "reserved" | "sold"
+
 export type Product = {
   id: number
   title: string
@@ -25,6 +27,7 @@ export type Product = {
   owner: ProductOwner
   condition: string
   brand: string
+  status: ProductStatus
 }
 
 export function mapProduct(row: ProductRow): Product {
@@ -49,5 +52,6 @@ export function mapProduct(row: ProductRow): Product {
     },
     condition: row.condition,
     brand: row.brand,
+    status: row.status,
   }
 }
