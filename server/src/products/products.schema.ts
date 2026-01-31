@@ -16,6 +16,7 @@ export const productRowSchema = z.object({
   condition: z.string(),
   brand: z.string(),
   status: z.enum(["available", "reserved", "sold"]),
+  sold_to_auth0_id: z.string().nullable().optional(),
 })
 
 export const createProductSchema = z.object({
@@ -31,4 +32,5 @@ export const createProductSchema = z.object({
 
 export const updateProductStatusSchema = z.object({
   status: z.enum(["available", "reserved", "sold"]),
+  soldToAuth0Id: z.string().nullable().optional(),
 })

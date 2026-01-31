@@ -26,7 +26,8 @@ CREATE TABLE products (
   image_keys JSONB NOT NULL DEFAULT '[]'::jsonb,
   condition TEXT NOT NULL,
   brand TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'available'
+  status TEXT NOT NULL DEFAULT 'available',
+  sold_to_auth0_id TEXT REFERENCES users(auth0_id)
 );
 
 CREATE TABLE user_favorites (

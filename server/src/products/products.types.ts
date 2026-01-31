@@ -28,6 +28,7 @@ export type Product = {
   condition: string
   brand: string
   status: ProductStatus
+  soldToAuth0Id?: string | null
 }
 
 export function mapProduct(row: ProductRow): Product {
@@ -53,5 +54,6 @@ export function mapProduct(row: ProductRow): Product {
     condition: row.condition,
     brand: row.brand,
     status: row.status,
+    soldToAuth0Id: row.sold_to_auth0_id || null,
   }
 }

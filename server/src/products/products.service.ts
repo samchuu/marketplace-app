@@ -68,13 +68,13 @@ export async function updateProductById(id: number, data: CreateProduct): Promis
   return result.rows[0] ? mapProduct(result.rows[0]) : null
 }
 
-export async function updateProductStatus(id: number, status: ProductStatus): Promise<Product | null> {
+export async function updateProductStatus(id: number, status: ProductStatus, soldToAuth0Id?: string | null): Promise<Product | null> {
   const result = await pool.query<ProductRow>(
     `UPDATE products
-     SET status=$1
-     WHERE id=$2
+     SET status=$1, sold_to_auth0_id=$2
+     WHERE id=$3
      RETURNING *`,
-    [status, id],
+    [status, soldToAuth0Id, id],
   )
 
   return result.rows[0] ? mapProduct(result.rows[0]) : null
