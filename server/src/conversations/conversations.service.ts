@@ -13,6 +13,7 @@ export async function getConversationsByUser(auth0Id: string): Promise<Conversat
       CASE WHEN c.buyer_auth0_id = $1 THEN seller.nickname ELSE buyer.nickname END AS other_user_nickname,
       CASE WHEN c.buyer_auth0_id = $1 THEN seller.name ELSE buyer.name END AS other_user_name,
       CASE WHEN c.buyer_auth0_id = $1 THEN seller.picture ELSE buyer.picture END AS other_user_picture,
+      CASE WHEN c.buyer_auth0_id = $1 THEN seller.auth0_id ELSE buyer.auth0_id END AS other_auth0_id,
       c.last_message_at,
       m.content AS latest_message,
       m.read_at AS latest_message_read_at,

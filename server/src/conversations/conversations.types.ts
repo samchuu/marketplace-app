@@ -9,6 +9,7 @@ export interface Conversation {
   productTitle: string
   otherUserNickname: string
   otherUserName: string
+  otherAuth0Id: string
   lastMessageAt: string
   otherUserPicture: string
   latestMessagePreview?: string
@@ -30,6 +31,7 @@ export function mapConversation(row: ConversationsRow): Conversation {
     otherUserNickname: row.other_user_nickname,
     otherUserName: row.other_user_name,
     otherUserPicture: row.other_user_picture,
+    otherAuth0Id: row.other_auth0_id,
     lastMessageAt: row.last_message_at,
     latestMessagePreview: row.latest_message,
     latestMessageReadAt: row.latest_message_read_at ?? null,

@@ -82,11 +82,15 @@ export const patchProductStatus = asyncHandler(async (req, res) => {
   const parsed = updateProductStatusSchema.safeParse(req.body)
   if (!parsed.success) return res.status(400).json({ error: parsed.error })
 
-  const { status } = parsed.data
+  const { status, soldToAuth0Id } = parsed.data
 
-  const updatedProduct = await productsService.updateProductStatus(id, status)
-  if (!updatedProduct) return res.status(404).json({ error: "Product not found" })
+  const existingProduct = await productsService.getProductById(id)
+  if (!existingProduct) return res.status(404).json({ error: "Product not found" })
+  if (existingProduct.status === "sold") return res.status(400).json({ error: "Cannot update a product that is already sold" })
 
+  if (status === "sold" && !soldToAuth0Id) return res.status(400).json({ error: "Must provide soldToAuth0Id when marking as sold" })
+
+  const updatedProduct = await productsService.updateProductStatus(id, status, soldToAuth0Id)
   res.status(200).json(updatedProduct)
 })
 

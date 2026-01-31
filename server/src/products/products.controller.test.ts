@@ -108,14 +108,16 @@ describe("Products Controller", () => {
   describe("PATCH /product/:id/status", () => {
     it("should update the product status", async () => {
       const { id: productId } = await insertTestProduct()
-      const res = await request(app).patch(`/products/${productId}/status`).send({ status: "sold" })
+      const res = await request(app).patch(`/products/${productId}/status`).send({ status: "sold", soldToAuth0Id: "auth0|testuser2" })
 
       expect(res.status).toBe(200)
       expect(res.body).toHaveProperty("id", productId)
       expect(res.body).toHaveProperty("status", "sold")
+      expect(res.body).toHaveProperty("soldToAuth0Id", "auth0|testuser2")
 
       const updatedProductRes = await request(app).get(`/products/${productId}`)
       expect(updatedProductRes.body).toHaveProperty("status", "sold")
+      expect(updatedProductRes.body).toHaveProperty("soldToAuth0Id", "auth0|testuser2")
     })
   })
 
