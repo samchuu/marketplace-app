@@ -18,4 +18,8 @@ export interface Product {
   owner: ProductOwner
   condition: "Unopened" | "New" | "Like New" | "Used" | "Fair"
   brand: string
+  status: ProductStatus
+  soldToAuth0Id?: string | null
 }
+
+export type ProductStatus = "available" | "reserved" | "sold"

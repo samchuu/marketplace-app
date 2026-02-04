@@ -16,3 +16,5 @@ export const formatChatTime = (dateStr: string) => {
 
   return format(date, "dd/MM/yyyy")
 }
+
+export const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
