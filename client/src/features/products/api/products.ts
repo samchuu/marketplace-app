@@ -26,6 +26,17 @@ export const editProduct = async (id: number, formData: ProductFormData, token: 
   return res.data
 }
 
+export const updateProductStatus = async (id: number, status: string, token: string, soldToAuth0Id?: string) => {
+  const res = await api.patch<Product>(
+    `/products/${id}/status`,
+    { status, soldToAuth0Id },
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  )
+  return res.data
+}
+
 export const deleteProduct = async (id: number, token: string): Promise<Product> => {
   const res = await api.delete<Product>(`/products/${id}`, {
     headers: { Authorization: `Bearer ${token}` },

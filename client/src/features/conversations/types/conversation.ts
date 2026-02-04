@@ -5,6 +5,7 @@ export interface Conversation {
   otherUserPicture: string
   otherUserNickname: string
   otherUserName: string
+  otherAuth0Id: string
   lastMessageAt: string
   latestMessagePreview?: string
   latestMessageReadAt?: string | null

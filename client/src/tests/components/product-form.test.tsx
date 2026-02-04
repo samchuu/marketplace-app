@@ -107,6 +107,7 @@ describe("ProductForm", () => {
         picture: "https://example.com/avatar.png",
         createdAt: "2025-12-07T18:33:29.244Z",
       },
+      status: "available" as const,
     }
 
     renderForm(<ProductForm onSubmit={mockSubmit} product={existingProduct} />)
